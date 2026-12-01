@@ -1,0 +1,66 @@
+---
+title: "Momentum"
+slug: "momentum"
+blurb: "A macOS menu-bar app and iPhone companion for distracted minds: one next step on screen, zero-click capture, and sync over local Wi-Fi."
+summary: "Momentum shows exactly one next step instead of a list, captures stray thoughts from a global hotkey, and asks for a breadcrumb every time a session ends so the next start is free. The Mac and iPhone apps each keep their own SQLite store and sync over local Wi-Fi, with no accounts and no cloud."
+timeframe: "Summer 2026"
+role: "Solo: product, macOS and iOS apps, sync"
+stack: ["Swift", "SwiftUI", "SQLite"]
+metrics: []
+repo: "https://github.com/aarnawa/momentum"
+demo: null
+featured: true
+order: 1
+---
+
+## Context
+
+Most productivity apps are lists, and a list asks you to choose. Choosing is
+exactly where a distracted mind stalls. Momentum is built around the opposite
+idea: open it and it answers one question, *what now?*, with a single card.
+
+It is a macOS menu-bar app with an iPhone companion, written in Swift and
+SwiftUI, and it is the app I actually use every day.
+
+## Approach
+
+**One card, not a list.** The Now card shows one project, its single next
+action, and the breadcrumb I left last time. *Start* opens whatever the action
+links to and begins a timed session. *Shuffle* deals a weighted-random project
+(neglected ones get better odds) for the moments when deciding is the problem.
+
+**Zero clicks to capture.** A global hotkey (⌥Space) opens a floating capture
+box over whatever I'm doing. Type, Enter, gone. Everything lands in an inbox
+that never shows a count.
+
+**End sessions well.** Stopping prompts for a breadcrumb: where exactly to pick
+up next time. If a session runs long, a gentle check-in appears, and if nobody
+answers it the session ends *backdated to when the prompt appeared*, so
+wandering off never inflates the recorded time. Time the Mac spends asleep
+doesn't count either.
+
+**No guilt surfaces.** Paused projects are "resting," not abandoned. There are no
+overdue badges or red numbers, and the weekly win total is the only count in
+the app.
+
+## The hard part: sync without a server
+
+I wanted the phone and the Mac to agree without accounts or a cloud. Each
+device owns its own SQLite file. The Mac runs a small HTTP server, advertised
+over Bonjour, and the iPhone finds it on the same Wi-Fi and authenticates with a
+one-time pairing code.
+
+The two sides swap full JSON snapshots and merge them. Projects and actions are
+last-write-wins by `updated_at`. Some fields can only move one way (a session
+that has ended can't be un-ended, an archived inbox item can't come back), and
+deletions travel as tombstones so they propagate instead of being resurrected by
+the other device. The merge rules are covered by integration tests that sync over
+real TCP on localhost, not mocks.
+
+## Takeaways
+
+The most useful bug I hit wasn't in my code: a device-only crash after
+regenerating the Xcode project turned out to be stale build state, after I'd
+chased two wrong theories. I wrote that down in the repo so I'd try the cheap
+fix first next time. More broadly, designing every feature against a short list
+of principles made it easy to say no to things.

@@ -12,10 +12,10 @@ export default function Footer() {
       </a>
       <p className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-dim">
         <a
-          href="https://github.com/aarnawa05"
+          href="https://github.com/aarnawa"
           className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
         >
-          github.com/aarnawa05
+          github.com/aarnawa
         </a>
         <a
           href="https://linkedin.com/in/aarnawa"

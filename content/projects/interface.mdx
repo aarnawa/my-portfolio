@@ -1,0 +1,52 @@
+---
+title: "Interface"
+slug: "interface"
+blurb: "A web planner on top of my Obsidian vault that ranks what to do next, tracks dailies, and drives Momentum sessions from any device."
+summary: "Interface reads the plain-markdown planner in my Obsidian vault, ranks a single What's next card, tracks daily habits over the last week, and writes changes back as markdown. A hobby panel talks to Momentum's Mac app over Tailscale, so I can start and stop sessions from my phone."
+timeframe: "Fall 2026"
+role: "Solo: backend, frontend, hosting"
+stack: ["Python", "FastAPI", "TypeScript", "Docker"]
+metrics: []
+repo: null
+demo: null
+featured: true
+order: 2
+---
+
+## Context
+
+My planning lives in Obsidian as plain markdown: a weekly board with a lane per
+day, a backlog, and a list of dailies. That works well on a laptop and badly
+everywhere else. Interface is a small web app that sits on top of the same files,
+so the vault stays the source of truth and the planner works from any device.
+
+It is a sibling to [Momentum](/projects/momentum): Momentum owns hobby projects,
+Interface owns everything else, and the two talk to each other.
+
+## Approach
+
+**Markdown in, markdown out.** A FastAPI backend parses the vault's task lines,
+including due dates and priorities written as Obsidian Tasks emoji. Ticking a
+card or a daily in the web app writes the change straight back to the file, so
+Obsidian and Interface never disagree.
+
+**One answer to "what's next?"** Cards are ranked by date first (today, then
+overdue, then upcoming, then undated board cards, then backlog) and by priority
+within each group. The page shows one main card and a short "up next" list,
+never the whole board.
+
+**Dailies that remember.** Each habit shows the last seven days as done, missed,
+or not logged. A miss is recorded as an unticked box with a ❌ after it, so
+Obsidian's own counts still read it as a miss.
+
+**Momentum, from anywhere.** A hobby panel shows Momentum's Now card and can
+start, stop (with a breadcrumb), and rotate sessions, using the same verbs as the
+Mac app. It reaches the Mac's local API over Tailscale, and when the Mac is
+asleep it says so quietly instead of erroring.
+
+## Hosting
+
+The app is a TypeScript and Vite frontend served by the Python backend from one
+Docker image, running on a small VPS next to a synced copy of the vault. The
+server sits on my Tailscale network and the app isn't exposed to the public
+internet, which is also how it reaches Momentum on my Mac.

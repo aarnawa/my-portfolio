@@ -65,8 +65,59 @@ function EducanationDiagram() {
   );
 }
 
+function MomentumDiagram() {
+  return (
+    <svg viewBox="0 0 620 150" className="w-full max-w-[620px]" role="img" aria-label="The Mac and iPhone apps each keep their own SQLite store and exchange JSON snapshots over local Wi-Fi, merged with last-write-wins and tombstones">
+      <text x="310" y="20" textAnchor="middle" fontSize="11" fill="#85878c">local Wi-Fi · Bonjour · pairing code</text>
+      <rect x="10" y="30" width="170" height="48" rx="3" fill="none" stroke="#35373b" strokeWidth="1.2" />
+      <text x="95" y="51" textAnchor="middle" fontSize="13" fill="#1a1b1e" fontWeight="600">Mac app</text>
+      <text x="95" y="67" textAnchor="middle" fontSize="11" fill="#85878c">SQLite · sync server</text>
+      <rect x="440" y="30" width="170" height="48" rx="3" fill="none" stroke="#35373b" strokeWidth="1.2" />
+      <text x="525" y="51" textAnchor="middle" fontSize="13" fill="#1a1b1e" fontWeight="600">iPhone app</text>
+      <text x="525" y="67" textAnchor="middle" fontSize="11" fill="#85878c">SQLite · sync client</text>
+      <line x1="180" y1="46" x2="434" y2="46" stroke="#35373b" strokeWidth="1.2" />
+      <path d="M434 46 l-8 -4 v8 z" fill="#35373b" />
+      <line x1="440" y1="62" x2="186" y2="62" stroke="#35373b" strokeWidth="1.2" />
+      <path d="M186 62 l8 -4 v8 z" fill="#35373b" />
+      <text x="310" y="40" textAnchor="middle" fontSize="11" fill="#4e5054">JSON snapshot</text>
+      <text x="310" y="77" textAnchor="middle" fontSize="11" fill="#4e5054">JSON snapshot</text>
+      <path d="M10 102 h600" stroke="#d92d20" strokeWidth="1" strokeDasharray="4 3" />
+      <text x="310" y="124" textAnchor="middle" fontSize="12" fill="#d92d20" fontWeight="600">merge: last-write-wins, one-way fields, tombstones for deletes</text>
+    </svg>
+  );
+}
+
+function InterfaceDiagram() {
+  return (
+    <svg viewBox="0 0 620 150" className="w-full max-w-[620px]" role="img" aria-label="The FastAPI backend reads and writes the Obsidian vault, serves the web app, and reaches Momentum on the Mac over Tailscale">
+      <rect x="10" y="24" width="150" height="46" rx="3" fill="none" stroke="#35373b" strokeWidth="1.2" />
+      <text x="85" y="44" textAnchor="middle" fontSize="13" fill="#1a1b1e" fontWeight="600">Obsidian vault</text>
+      <text x="85" y="59" textAnchor="middle" fontSize="10" fill="#85878c">markdown planner</text>
+      <rect x="235" y="24" width="150" height="46" rx="3" fill="#f1f2f4" stroke="#35373b" strokeWidth="1.2" />
+      <text x="310" y="44" textAnchor="middle" fontSize="13" fill="#1a1b1e" fontWeight="600">FastAPI</text>
+      <text x="310" y="59" textAnchor="middle" fontSize="10" fill="#85878c">rank · dailies</text>
+      <rect x="460" y="24" width="150" height="46" rx="3" fill="none" stroke="#35373b" strokeWidth="1.2" />
+      <text x="535" y="44" textAnchor="middle" fontSize="13" fill="#1a1b1e" fontWeight="600">Web app</text>
+      <text x="535" y="59" textAnchor="middle" fontSize="10" fill="#85878c">any device</text>
+      <line x1="160" y1="40" x2="229" y2="40" stroke="#35373b" strokeWidth="1.2" />
+      <path d="M229 40 l-8 -4 v8 z" fill="#35373b" />
+      <line x1="235" y1="55" x2="166" y2="55" stroke="#35373b" strokeWidth="1.2" />
+      <path d="M166 55 l8 -4 v8 z" fill="#35373b" />
+      <text x="197" y="16" textAnchor="middle" fontSize="10" fill="#85878c">read · write back</text>
+      <line x1="385" y1="47" x2="454" y2="47" stroke="#35373b" strokeWidth="1.2" />
+      <path d="M454 47 l-8 -4 v8 z" fill="#35373b" />
+      <path d="M310 70 V 102" stroke="#d92d20" strokeWidth="1.4" strokeDasharray="5 4" />
+      <text x="322" y="91" fontSize="11" fill="#d92d20" fontWeight="600">over Tailscale</text>
+      <rect x="235" y="104" width="150" height="38" rx="3" fill="none" stroke="#d92d20" strokeWidth="1.4" />
+      <text x="310" y="127" textAnchor="middle" fontSize="13" fill="#d92d20" fontWeight="600">Momentum (Mac)</text>
+    </svg>
+  );
+}
+
 export const diagrams: Record<string, () => React.ReactElement> = {
   pintos: PintosDiagram,
   "memory-allocator": AllocatorDiagram,
   educanation: EducanationDiagram,
+  momentum: MomentumDiagram,
+  interface: InterfaceDiagram,
 };

@@ -15,6 +15,7 @@ export default function Home() {
     stack: p.stack,
     metrics: p.metrics,
     timeframe: p.timeframe,
+    repo: p.repo,
   }));
   const posts = getAllPosts().map(toCard);
 

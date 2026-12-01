@@ -12,7 +12,7 @@ type Row = {
 };
 
 const rows: Row[] = [
-  { label: "GitHub", handle: "github.com/aarnawa05", href: "https://github.com/aarnawa05", external: true },
+  { label: "GitHub", handle: "github.com/aarnawa", href: "https://github.com/aarnawa", external: true },
   { label: "LinkedIn", handle: "linkedin.com/in/aarnawa", href: "https://linkedin.com/in/aarnawa", external: true },
   {
     label: "Email",

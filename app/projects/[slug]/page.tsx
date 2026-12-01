@@ -54,6 +54,21 @@ export default async function ProjectPage({
               <dt className="font-semibold">Stack</dt>
               <dd>{project.stack.join(", ")}</dd>
             </div>
+            {project.repo && (
+              <div className="flex gap-2">
+                <dt className="font-semibold">Code</dt>
+                <dd>
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+                  >
+                    {project.repo.replace(/^https?:\/\//, "")}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
           {project.metrics.length > 0 && (
             <p className="pt-1 text-[15px] font-semibold text-accent-deep">
