@@ -75,12 +75,11 @@ export default function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
       <Link
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
-        aria-label="Aarnawa Koirala, home"
         className={`font-display font-bold tracking-[-0.03em] text-[18px] sm:text-[20px] ${
           dark ? "text-cream hover:text-gold" : "text-ink hover:text-accent"
         }`}
       >
-        Aarnawa
+        Home
       </Link>
       <nav aria-label="Main" className="flex items-center gap-2 sm:gap-3 pt-1">
         {keys.map((k) => {
