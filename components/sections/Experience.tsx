@@ -13,11 +13,14 @@ export default function Experience() {
   const [open, setOpen] = useState(true);
 
   return (
-    <section id="experience" className="max-w-[980px] pb-12 sm:pb-14">
-      <h2 className="font-display font-semibold text-[15px] text-faint pb-3">
-        Experience
+    <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-5">
+      <h2
+        id="experience-title"
+        className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-5xl"
+      >
+        Experience<span className="text-accent">.</span>
       </h2>
-      <div className="bg-card rounded shadow-card px-5 py-4 sm:px-8 sm:py-6">
+      <div className="bg-card rounded-[10px] shadow-card ring-1 ring-black/[0.04] px-5 py-4 sm:px-8 sm:py-6">
         <button
           type="button"
           onClick={() => setOpen(!open)}

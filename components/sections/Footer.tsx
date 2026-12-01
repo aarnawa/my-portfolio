@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="flex flex-col gap-4 pt-14 sm:pt-16 max-w-[980px]">
+    <footer className="flex flex-col gap-4 pt-20 sm:pt-28 max-w-[980px]">
       <h2 className="font-display font-semibold text-[15px] text-faint">
         Get in touch
       </h2>
