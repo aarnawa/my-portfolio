@@ -1,5 +1,4 @@
 import AdventSticker from "@/components/home/AdventSticker";
-import HeapToy from "@/components/home/HeapToy";
 
 function Squishy({ word }: { word: string }) {
   return (
@@ -50,9 +49,6 @@ export default function Hero() {
         <div className="rise [animation-delay:320ms]">
           <AdventSticker />
         </div>
-      </div>
-      <div className="rise [animation-delay:400ms]">
-        <HeapToy />
       </div>
     </section>
   );
