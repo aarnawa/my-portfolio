@@ -31,13 +31,12 @@ export default async function ProjectPage({
   const Diagram = diagrams[project.slug];
 
   return (
-    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-8 sm:pt-12 pb-16 sm:pb-22">
+    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-6 sm:pt-10 pb-16 sm:pb-22">
       <Nav />
       <article className="max-w-[760px]">
         <header className="flex flex-col gap-4 pt-14 pb-8">
           <h1 className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-6xl">
             {project.title}
-            <span className="text-accent">.</span>
           </h1>
           <p className="text-dim text-base sm:text-lg leading-relaxed">
             {project.blurb}
@@ -57,20 +56,13 @@ export default async function ProjectPage({
             </div>
           </dl>
           {project.metrics.length > 0 && (
-            <ul className="flex flex-wrap gap-2.5 pt-1">
-              {project.metrics.map((m) => (
-                <li
-                  key={m}
-                  className="bg-card shadow-card rounded px-3 py-1.5 text-[13px] font-semibold text-accent"
-                >
-                  {m}
-                </li>
-              ))}
-            </ul>
+            <p className="pt-1 text-[15px] font-semibold text-accent-deep">
+              {project.metrics.join(", ")}
+            </p>
           )}
         </header>
         {Diagram && (
-          <div className="bg-card rounded shadow-card p-5 sm:p-8 mb-2">
+          <div className="diagram-live border border-line bg-white p-5 sm:p-8 mb-2">
             <Diagram />
           </div>
         )}
@@ -82,7 +74,7 @@ export default async function ProjectPage({
             href="/projects"
             className="text-accent hover:text-accent-deep text-sm font-semibold"
           >
-            ← All work
+            all work
           </Link>
         </p>
       </article>

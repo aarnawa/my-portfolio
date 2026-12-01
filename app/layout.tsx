@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Aarnawa Koirala",
   },
   description:
-    "Systems software in Rust and C: kernels, allocators, and simulation engines where the numbers have to hold up.",
+    "I'm constantly building something new. Interested in healthcare technology and systems overall. Favorite language: Rust.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

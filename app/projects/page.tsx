@@ -13,34 +13,33 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-8 sm:pt-12 pb-16 sm:pb-22">
+    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-6 sm:pt-10 pb-16 sm:pb-22">
       <Nav />
-      <h1 className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-6xl pt-14 pb-10">
-        Work<span className="text-accent">.</span>
+      <h1 className="font-display font-extrabold tracking-[-0.045em] leading-[0.9] text-6xl sm:text-8xl pt-14 pb-10 sm:pt-20">
+        Work
       </h1>
-      <ul className="flex flex-col gap-3.5 max-w-[980px]">
+      <ul className="flex max-w-[980px] flex-col border-t-2 border-ink">
         {projects.map((p) => (
-          <li key={p.slug} className="bg-card rounded shadow-card">
+          <li key={p.slug} className="border-b border-line">
             <Link
               href={`/projects/${p.slug}`}
-              className="flex flex-col gap-2 px-5 py-4 sm:px-8 sm:py-6 group"
+              className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 py-6"
             >
-              <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
-                <span className="font-display font-extrabold tracking-[-0.03em] text-2xl sm:text-[2.1rem] grow group-hover:text-accent">
-                  {p.title}
-                </span>
-                <span className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-faint">
-                  {p.stack.join(" · ")}
-                </span>
+              <span className="font-display font-bold tracking-[-0.03em] text-[1.75rem] sm:text-[2.2rem] leading-none group-hover:text-accent transition-colors">
+                {p.title}
               </span>
-              <span className="text-dim text-[14px] sm:text-base leading-relaxed max-w-[680px]">
+              <span className="pt-1.5 text-[13px] text-faint tabular-nums">
+                {p.timeframe}
+              </span>
+              <span className="col-span-2 max-w-[62ch] text-[15.5px] leading-relaxed text-dim">
                 {p.blurb}
               </span>
-              {p.metrics.length > 0 && (
-                <span className="text-accent text-xs font-semibold tracking-wider uppercase">
-                  {p.metrics.join(" · ")}
-                </span>
-              )}
+              <span className="col-span-2 text-[13px] text-faint">
+                {p.stack.join(", ")}
+                {p.metrics.length > 0 && (
+                  <span className="text-accent-deep"> · {p.metrics.join(", ")}</span>
+                )}
+              </span>
             </Link>
           </li>
         ))}

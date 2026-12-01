@@ -30,9 +30,9 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <Nav />
       <article className="max-w-[720px]">
         <header className="flex flex-col gap-4 pt-14 pb-8">
-          <p className="font-mono text-[11px] text-faint tabular-nums">
-            {formatDate(post.date)} · {post.readingMinutes} min read ·{" "}
-            {post.tags.join(", ")}
+          <p className="text-[14px] text-faint tabular-nums">
+            {formatDate(post.date)}, {post.readingMinutes} min read
+            {post.tags.length > 0 && `, ${post.tags.join(", ")}`}
           </p>
           <h1 className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-6xl leading-[1.02]">
             {post.title}
@@ -47,7 +47,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             href="/blog"
             className="text-accent hover:text-accent-deep text-sm font-semibold"
           >
-            ← All writing
+            all writing
           </Link>
         </p>
       </article>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { PostCard } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
+import SectionHead from "@/components/SectionHead";
 
 // The blog as a literal sliding window: the strip under the header is the
 // array of posts, and the bracket is the window you're looking at.
@@ -11,7 +12,7 @@ import { formatDate } from "@/lib/format";
 const tones: Record<PostCard["cover"]["tone"], string> = {
   ink: "bg-ink text-white",
   red: "bg-accent text-white",
-  paper: "bg-[#e7e8eb] text-ink",
+  paper: "bg-ground text-ink",
   blush: "bg-[#f6d9d3] text-accent-deep",
 };
 
@@ -144,45 +145,34 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
 
   if (posts.length === 0) {
     return (
-      <section id="writing" aria-labelledby="writing-title" className="flex flex-col gap-5">
-        <div className="flex flex-col gap-2">
-          <h2
-            id="writing-title"
-            className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-5xl"
-          >
-            Writing<span className="text-accent">.</span>
-          </h2>
-          <p className="font-mono text-[11px] text-faint tabular-nums">
-            window = posts[0..0) of 0
-          </p>
-        </div>
-        <div className="flex min-h-[200px] flex-col justify-between gap-8 rounded-[10px] border-2 border-dashed border-line p-6 sm:p-8">
-          <code className="font-mono text-[1.05rem] sm:text-[1.2rem] text-faint">
-            {"// nothing here yet"}
-            <span className="caret ml-1 inline-block w-[0.55ch] h-[1.05em] align-[-0.15em] bg-current opacity-70" />
-          </code>
-          <p className="font-display font-extrabold tracking-[-0.03em] text-2xl sm:text-3xl leading-tight">
-            First post is on its way<span className="text-accent">.</span>
-          </p>
-        </div>
+      <section id="writing" aria-labelledby="writing-title" className="flex flex-col gap-6">
+        <SectionHead
+          id="writing-title"
+          aside={<span className="font-mono text-[11px] tabular-nums">posts[0..0) of 0</span>}
+        >
+          Writing
+        </SectionHead>
+        <p className="text-[1.25rem] sm:text-[1.5rem] leading-snug tracking-[-0.01em] text-dim">
+          Nothing here yet. The first post is on its way.
+          <span className="caret ml-1.5 inline-block h-[1em] w-[0.5ch] align-[-0.12em] bg-accent" />
+        </p>
       </section>
     );
   }
 
   return (
-    <section id="writing" aria-labelledby="writing-title" className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-2">
-          <h2
-            id="writing-title"
-            className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-5xl"
-          >
-            Writing<span className="text-accent">.</span>
-          </h2>
-          <p className="font-mono text-[11px] text-faint tabular-nums">
+    <section id="writing" aria-labelledby="writing-title" className="flex flex-col gap-4">
+      <SectionHead
+        id="writing-title"
+        aside={
+          <span className="font-mono text-[11px] tabular-nums">
             window = posts[{lo}..{hi}) of {total}
-          </p>
-        </div>
+          </span>
+        }
+      >
+        Writing
+      </SectionHead>
+      <div className="flex justify-end">
         <div className="flex items-center gap-4">
           {/* the array, with the window bracket sliding over it */}
           <div className="relative hidden sm:flex gap-1 py-2 px-1" aria-hidden>
@@ -248,22 +238,19 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
             <Link
               href={`/blog/${p.slug}`}
               draggable={false}
-              className="group flex h-full flex-col overflow-hidden rounded-[10px] bg-card shadow-card ring-1 ring-black/[0.04] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(20,21,24,0.35)]"
+              className="group flex h-full flex-col overflow-hidden border border-line bg-white transition-colors hover:border-ink"
             >
               <div
                 className={`relative flex aspect-[16/10] items-end p-5 ${tones[p.cover.tone]}`}
               >
-                <span className="absolute left-5 top-4 font-mono text-[10.5px] tracking-[0.14em] opacity-70">
-                  {String(i + 1).padStart(2, "0")} / {String(posts.length).padStart(2, "0")}
-                </span>
                 <code className="font-mono text-[1.15rem] sm:text-[1.3rem] font-medium leading-tight tracking-tight transition-transform duration-300 group-hover:-translate-y-1">
                   {p.cover.glyph}
                   <span className="caret ml-0.5 inline-block w-[0.55ch] h-[1.05em] align-[-0.15em] bg-current opacity-80" />
                 </code>
               </div>
               <div className="flex grow flex-col gap-2.5 p-5">
-                <p className="font-mono text-[10.5px] tracking-wide text-faint tabular-nums">
-                  {formatDate(p.date)} · {p.readingMinutes} min read
+                <p className="text-[13px] text-faint tabular-nums">
+                  {formatDate(p.date)}, {p.readingMinutes} min
                 </p>
                 <h3 className="font-display font-bold tracking-[-0.02em] text-[1.3rem] leading-[1.15] group-hover:text-accent transition-colors">
                   {p.title}
@@ -271,16 +258,9 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
                 <p className="text-dim text-[14.5px] leading-relaxed line-clamp-3">
                   {p.summary}
                 </p>
-                <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
-                  {p.tags.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full bg-ground px-2.5 py-1 text-[11.5px] font-medium text-dim"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                {p.tags.length > 0 && (
+                  <p className="mt-auto pt-2 text-[13px] text-faint">{p.tags.join(", ")}</p>
+                )}
               </div>
             </Link>
           </article>
@@ -295,16 +275,11 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
           <Link
             href="/blog"
             draggable={false}
-            className="group flex h-full min-h-[320px] flex-col justify-between rounded-[10px] border-2 border-dashed border-line p-5 transition-colors hover:border-accent"
+            className="group flex h-full min-h-[320px] flex-col justify-between border border-dashed border-whisper p-5 transition-colors hover:border-ink"
           >
-            <span className="font-mono text-[10.5px] tracking-[0.14em] text-faint">
-              EOF
-            </span>
-            <span className="font-display font-extrabold tracking-[-0.03em] text-[1.7rem] leading-none group-hover:text-accent transition-colors">
+            <span className="font-mono text-[11px] text-faint">EOF</span>
+            <span className="font-display font-bold tracking-[-0.03em] text-[1.6rem] leading-none underline decoration-line underline-offset-[6px] group-hover:text-accent group-hover:decoration-accent transition-colors">
               All posts
-              <span className="block pt-2 text-accent transition-transform duration-300 group-hover:translate-x-1.5">
-                →
-              </span>
             </span>
           </Link>
         </article>

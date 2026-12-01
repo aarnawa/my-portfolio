@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import SectionHead from "@/components/SectionHead";
 
 const bullets = [
   "Improved performance by 30–50% in critical areas by taking advantage of specialized CPU instructions.",
@@ -10,63 +8,24 @@ const bullets = [
 ];
 
 export default function Experience() {
-  const [open, setOpen] = useState(true);
-
   return (
-    <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-5">
-      <h2
-        id="experience-title"
-        className="font-display font-extrabold tracking-[-0.035em] text-4xl sm:text-5xl"
-      >
-        Experience<span className="text-accent">.</span>
-      </h2>
-      <div className="bg-card rounded-[10px] shadow-card ring-1 ring-black/[0.04] px-5 py-4 sm:px-8 sm:py-6">
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          className="flex w-full items-baseline gap-3 sm:gap-5 text-left cursor-pointer"
-        >
-          <span className="flex flex-col gap-1 grow">
-            <span className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
-              <span className="font-display font-extrabold tracking-[-0.03em] text-2xl sm:text-[1.75rem] grow">
-                Software Engineering Intern
-              </span>
-              <span className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-faint shrink-0">
-                May–Aug 2026
-              </span>
-            </span>
-            <span className="text-dim text-[14px] sm:text-base">
-              Progress Rail, a Caterpillar Company · Southlake, TX
-            </span>
-          </span>
-          <span
-            aria-hidden
-            className="text-accent text-2xl sm:text-[26px] w-5 text-center shrink-0"
-          >
-            {open ? "−" : "+"}
-          </span>
-        </button>
-        {open && (
-          <div className="flex flex-col gap-4 pt-4">
-            <ul className="flex flex-col gap-2.5">
-              {bullets.map((b) => (
-                <li
-                  key={b}
-                  className="flex gap-3 text-[14px] sm:text-base leading-relaxed text-[#35373b] max-w-[720px]"
-                >
-                  <span aria-hidden className="text-accent shrink-0">
-                    ·
-                  </span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-accent">
-              Rust · SIMD · 30–50% faster
-            </p>
-          </div>
-        )}
+    <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-6">
+      <SectionHead id="experience-title">Experience</SectionHead>
+      <div className="grid gap-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-10">
+        <p className="pt-1 text-[14px] text-faint tabular-nums">May–Aug 2026</p>
+        <div className="flex flex-col gap-1">
+          <h3 className="font-display font-bold tracking-[-0.025em] text-[1.6rem] sm:text-[1.9rem] leading-tight">
+            Software Engineering Intern
+          </h3>
+          <p className="text-[15.5px] text-dim">
+            Progress Rail, a Caterpillar Company · Southlake, TX
+          </p>
+          <ul className="mt-4 flex max-w-[68ch] list-disc flex-col gap-2.5 pl-5 text-[15.5px] leading-relaxed text-[#35373b] marker:text-accent">
+            {bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

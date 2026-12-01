@@ -293,14 +293,12 @@ export default function AdventCalendar({
                         tabIndex={isOpen ? 0 : -1}
                         className="group/in flex h-full flex-col justify-between p-3 sm:p-4 pl-5 sm:pl-6 text-cream"
                       >
-                        <span className="font-mono text-[9.5px] tracking-[0.16em] text-gold">
-                          DAY {String(day).padStart(2, "0")}
-                        </span>
+                        <span className="text-[12px] text-gold">Day {day}</span>
                         <span className="font-display font-bold tracking-[-0.02em] text-[15px] sm:text-[17px] leading-[1.1] line-clamp-3">
                           {door.entry.title}
                         </span>
-                        <span className="font-serif italic text-gold text-[15px] group-hover/in:translate-x-1 transition-transform">
-                          open it →
+                        <span className="text-[13px] font-medium text-gold underline decoration-gold/40 underline-offset-4 group-hover/in:decoration-gold">
+                          open it
                         </span>
                       </Link>
                     ) : (
@@ -314,11 +312,11 @@ export default function AdventCalendar({
                             />
                           ))}
                         </span>
-                        <span className="font-serif italic text-[17px] leading-tight">
-                          Still in the oven.
+                        <span className="text-[15px] font-medium leading-tight">
+                          Still in the oven
                         </span>
-                        <span className="font-mono text-[9.5px] tracking-[0.12em] text-cream/55">
-                          {isToday ? "BUILDING TODAY" : "COMING SOON"}
+                        <span className="text-[12px] text-cream/55">
+                          {isToday ? "building today" : "coming soon"}
                         </span>
                       </div>
                     )
@@ -374,7 +372,7 @@ export default function AdventCalendar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-cream/55">
+      <div className="flex flex-wrap items-center justify-between gap-4 text-[13px] text-cream/55">
         <span>Opened doors stay open on this device.</span>
         {anyOpened && (
           <button

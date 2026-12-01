@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const keys = [
-  { href: "/resume", label: "Résumé", key: "r" },
+  { href: "/resume", label: "Resume", key: "r" },
   { href: "/links", label: "Links", key: "l" },
   { href: "/advent", label: "Advent", key: "a", festive: true },
 ] as const;
@@ -75,12 +75,12 @@ export default function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
       <Link
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
-        className={`font-display font-extrabold tracking-[-0.03em] text-[17px] sm:text-[19px] ${
+        aria-label="Aarnawa Koirala, home"
+        className={`font-display font-bold tracking-[-0.03em] text-[18px] sm:text-[20px] ${
           dark ? "text-cream hover:text-gold" : "text-ink hover:text-accent"
         }`}
       >
-        Aarnawa<span className="hidden sm:inline"> Koirala</span>
-        <span className={dark ? "text-gold" : "text-accent"}>.</span>
+        Aarnawa
       </Link>
       <nav aria-label="Main" className="flex items-center gap-2 sm:gap-3 pt-1">
         {keys.map((k) => {

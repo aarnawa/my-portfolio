@@ -38,36 +38,30 @@ export default async function AdventPage({ searchParams }: PageProps<"/advent">)
 
         <header className="grid gap-8 pt-14 pb-10 sm:pt-20 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="flex flex-col gap-5">
-            <p className="rise font-mono text-[11px] sm:text-xs tracking-[0.16em] uppercase text-cream/60">
-              December {cal.year} · {ADVENT_DAYS} doors · one build a day
+            <p className="text-[15px] text-cream/60">
+              December {cal.year}, {ADVENT_DAYS} doors, one build a day
             </p>
-            <h1 className="rise font-display font-extrabold tracking-[-0.05em] leading-[0.85] text-[5rem] sm:text-[9rem] lg:text-[11rem] [animation-delay:80ms]">
-              Advent<span className="text-gold">.</span>
+            <h1 className="font-display font-extrabold tracking-[-0.05em] leading-[0.85] text-[5rem] sm:text-[9rem] lg:text-[11rem]">
+              Advent
             </h1>
-            <p className="rise font-serif italic text-2xl sm:text-[2.1rem] leading-tight text-cream/85 max-w-[620px] [animation-delay:160ms]">
+            <p className="text-[1.35rem] sm:text-[1.8rem] leading-[1.2] tracking-[-0.015em] text-cream/85 max-w-[620px]">
               Twenty-five days, twenty-five little builds. Every morning, a new
               door.
             </p>
           </div>
-          <dl className="rise grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-5 lg:text-right [animation-delay:240ms]">
+          <dl className="grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-5 lg:text-right">
             <div className="flex flex-col gap-1">
-              <dt className="font-mono text-[10px] tracking-[0.16em] text-cream/50">
-                TODAY
-              </dt>
+              <dt className="text-[13px] text-cream/50">Today</dt>
               <dd className="font-display font-bold text-lg sm:text-xl">{status}</dd>
             </div>
             <div className="flex flex-col gap-1">
-              <dt className="font-mono text-[10px] tracking-[0.16em] text-cream/50">
-                SHIPPED
-              </dt>
+              <dt className="text-[13px] text-cream/50">Shipped</dt>
               <dd className="font-display font-bold text-lg sm:text-xl">
                 {cal.shipped} / {ADVENT_DAYS}
               </dd>
             </div>
             <div className="flex flex-col gap-1">
-              <dt className="font-mono text-[10px] tracking-[0.16em] text-cream/50">
-                NEXT DOOR
-              </dt>
+              <dt className="text-[13px] text-cream/50">Next door in</dt>
               <dd className="font-mono text-lg sm:text-xl text-gold">
                 <Countdown target={cal.nextUnlockAt} offsetMs={offsetMs} />
               </dd>
@@ -90,9 +84,9 @@ export default async function AdventPage({ searchParams }: PageProps<"/advent">)
           </p>
           <Link
             href="/"
-            className="font-mono text-[11px] tracking-[0.14em] text-cream/60 hover:text-gold"
+            className="text-[14px] text-cream/60 underline decoration-cream/25 underline-offset-4 hover:text-gold hover:decoration-gold"
           >
-            ← BACK HOME
+            back home
           </Link>
         </footer>
       </main>

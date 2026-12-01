@@ -65,9 +65,9 @@ export default async function AdventDayPage({
         <Nav tone="dark" />
         <Link
           href={`/advent${keep}`}
-          className="mt-12 inline-block font-mono text-[11px] tracking-[0.14em] text-cream/60 hover:text-gold"
+          className="mt-12 inline-block text-[14px] text-cream/60 underline decoration-cream/25 underline-offset-4 hover:text-gold hover:decoration-gold"
         >
-          ← THE CALENDAR
+          the calendar
         </Link>
 
         <article className="grid gap-10 pt-8 lg:grid-cols-[auto_1fr] lg:gap-16">
@@ -79,16 +79,16 @@ export default async function AdventDayPage({
           </div>
 
           <div className="flex flex-col gap-5 max-w-[680px] lg:pt-4">
-            <p className="font-mono text-[11px] tracking-[0.16em] uppercase text-cream/55">
+            <p className="text-[15px] text-cream/55">
               Day {day} · {date}
             </p>
 
             {view.state === "locked" ? (
               <>
                 <h1 className="font-display font-extrabold tracking-[-0.035em] text-5xl sm:text-6xl leading-none">
-                  No peeking<span className="text-gold">.</span>
+                  No peeking
                 </h1>
-                <p className="font-serif italic text-2xl text-cream/80">
+                <p className="text-[1.35rem] leading-snug text-cream/80">
                   This door opens at midnight {ADVENT_TZ_LABEL} on December {day}.
                 </p>
                 <p className="font-mono text-3xl text-gold">
@@ -100,7 +100,7 @@ export default async function AdventDayPage({
                 <h1 className="font-display font-extrabold tracking-[-0.035em] text-5xl sm:text-6xl leading-[0.98]">
                   {view.entry.title}
                 </h1>
-                <p className="font-serif italic text-2xl leading-snug text-cream/85">
+                <p className="text-[1.35rem] leading-snug text-cream/85">
                   {view.entry.blurb}
                 </p>
                 {view.entry.tags.length > 0 && (
@@ -130,9 +130,9 @@ export default async function AdventDayPage({
             ) : (
               <>
                 <h1 className="font-display font-extrabold tracking-[-0.035em] text-5xl sm:text-6xl leading-none">
-                  Still in the oven<span className="text-gold">.</span>
+                  Still in the oven
                 </h1>
-                <p className="font-serif italic text-2xl text-cream/80">
+                <p className="text-[1.35rem] leading-snug text-cream/80">
                   Today&apos;s build isn&apos;t behind the door yet. Check back
                   tonight.
                 </p>
@@ -141,22 +141,22 @@ export default async function AdventDayPage({
 
             <nav
               aria-label="Other days"
-              className="mt-8 flex items-center justify-between border-t border-cream/15 pt-6 font-mono text-[11px] tracking-[0.14em]"
+              className="mt-8 flex items-center justify-between border-t border-cream/15 pt-6 text-[14px]"
             >
               {prev ? (
                 <Link href={`/advent/${prev}${keep}`} className="text-cream/60 hover:text-gold">
-                  ← DAY {prev}
+                  day {prev}
                 </Link>
               ) : (
                 <span />
               )}
               {next ? (
                 <Link href={`/advent/${next}${keep}`} className="text-cream/60 hover:text-gold">
-                  DAY {next} →
+                  day {next}
                 </Link>
               ) : (
                 <span className="text-cream/30">
-                  {day < ADVENT_DAYS ? `DAY ${day + 1} IS LOCKED` : "THAT'S ALL 25"}
+                  {day < ADVENT_DAYS ? `day ${day + 1} is locked` : "that's all 25"}
                 </span>
               )}
             </nav>
