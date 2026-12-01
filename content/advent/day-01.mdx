@@ -1,0 +1,26 @@
+---
+title: "This advent calendar"
+blurb: "Day one is the calendar itself: 25 paper doors that unlock one a day, checked on the server so nobody can peek early."
+tags: ["Next.js", "TypeScript", "CSS 3D"]
+repo: "https://github.com/aarnawa/my-portfolio"
+demo: "https://aarnawaportfolio.xyz/advent"
+---
+
+The first build had to be the place the other 24 live.
+
+## What it does
+
+- **25 doors, scattered like a real advent box.** They tile a 6×6 grid on wide
+  screens, in mixed sizes, and door 25 is wrapped like a present.
+- **Doors swing open in 3D**, and the ones you open stay open on your device.
+- **No peeking.** Each door unlocks at midnight Central. The check happens on the
+  server, so a future day's project never reaches the browser, not even in the
+  page source.
+- **A string of lights** turns on one bulb for every day I ship something, with a
+  countdown to the next door. Snow drifts behind it, and your cursor acts as wind.
+
+## How it works
+
+Each day is one Markdown file. The server reads the files, works out which doors
+are open for the current date, and sends only those to the page. The same data
+is available as JSON at `/api/advent`.
