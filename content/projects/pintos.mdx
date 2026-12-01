@@ -5,7 +5,7 @@ blurb: "Priority scheduling, syscalls, and a non-busy-wait timer in an instructi
 summary: "The scheduler starved high-priority threads whenever a low-priority thread held a lock they needed. I implemented priority donation (a blocked thread lends its priority through the lock holder, recursively across chained locks), added the syscalls that let user programs talk to the kernel, and rewrote the timer to block sleeping threads instead of busy-waiting."
 timeframe: "Spring 2026"
 role: "Individual coursework, UT Austin Operating Systems"
-stack: ["C", "Kernel", "Concurrency"]
+stack: ["C", "Concurrency", "Kernel code"]
 metrics: []
 repo: null
 demo: null
@@ -73,6 +73,7 @@ which operations happen atomically with interrupts disabled.
 - Sleeping threads consume no CPU; the timer interrupt wakes only threads that are due.
 - High-priority threads are never starved through a lock chain; donation resolves
   inversions of arbitrary depth.
+- Race conditions debugged and fixed with semaphores and locks.
 - User programs interact with the kernel through validated syscalls; bad pointers
   terminate the offending process, never the kernel.
 - The full course test suite for these subsystems passes.

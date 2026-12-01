@@ -185,15 +185,16 @@ body {
 
   /* ---------- Hero name: letters squish on the variable width axis ---------- */
 
+  /* opsz is pinned so the name keeps the same proportions at every size */
   .squish {
     display: inline-block;
-    font-variation-settings: "wdth" 100;
+    font-variation-settings: "wdth" 100, "opsz" 96;
     transition:
       font-variation-settings 420ms cubic-bezier(0.2, 1.4, 0.4, 1),
       color 200ms;
   }
   .squish:hover {
-    font-variation-settings: "wdth" 75;
+    font-variation-settings: "wdth" 75, "opsz" 96;
     color: var(--accent);
     transition-duration: 120ms;
   }

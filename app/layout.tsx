@@ -44,6 +44,25 @@ export const metadata: Metadata = {
   },
   description:
     "I'm constantly building something new. Interested in healthcare technology and systems overall. Favorite language: Rust.",
+  keywords: [
+    "Aarnawa Koirala",
+    "software engineer",
+    "UT Austin computer science",
+    "Rust",
+    "TypeScript",
+    "Java",
+    "Python",
+    "C",
+    "Swift",
+    "systems programming",
+    "healthcare technology",
+    "React",
+    "Spring",
+    "PostgreSQL",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

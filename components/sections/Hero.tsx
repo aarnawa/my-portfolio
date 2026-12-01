@@ -19,14 +19,9 @@ export default function Hero() {
       <div className="[container-type:inline-size]">
         <h1
           aria-label="Aarnawa Koirala"
-          className="font-display font-extrabold leading-[0.84] tracking-[-0.055em] text-[26.8cqw] sm:text-[15.3cqw] cursor-default -ml-[0.03em]"
+          className="whitespace-nowrap font-display font-extrabold leading-[0.84] tracking-[-0.055em] text-[15.3cqw] cursor-default -ml-[0.03em]"
         >
-          <span className="block sm:inline">
-            <Squishy word="Aarnawa" />
-          </span>{" "}
-          <span className="block sm:inline">
-            <Squishy word="Koirala" />
-          </span>
+          <Squishy word="Aarnawa" /> <Squishy word="Koirala" />
         </h1>
       </div>
 

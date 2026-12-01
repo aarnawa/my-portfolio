@@ -54,6 +54,7 @@ export default function Work({ items }: { items: WorkItem[] }) {
     <section id="work" aria-labelledby="work-title" className="flex flex-col gap-2">
       <SectionHead
         id="work-title"
+        count={items.length}
         aside={
           <span className="flex gap-5">
             <button
@@ -87,11 +88,11 @@ export default function Work({ items }: { items: WorkItem[] }) {
                   onClick={() => toggle(item.slug)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="group flex w-full cursor-pointer items-start gap-5 py-5 text-left"
+                  className="group flex w-full cursor-pointer items-start gap-5 py-4 sm:py-5 text-left"
                 >
                   <span className="flex min-w-0 grow flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-6">
                     <span
-                      className={`font-display font-bold tracking-[-0.03em] text-[1.75rem] sm:text-[2.2rem] leading-none transition-colors group-hover:text-accent ${
+                      className={`font-display font-bold tracking-[-0.025em] text-[1.45rem] sm:text-[1.8rem] leading-none transition-colors group-hover:text-accent ${
                         isOpen ? "text-accent" : ""
                       }`}
                     >

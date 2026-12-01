@@ -10,10 +10,23 @@ export const metadata: Metadata = {
 const PDF = "/Aarnawa_Koirala_Resume.pdf";
 
 const facts = [
-  { k: "Education", v: "B.S. Computer Science, UT Austin · May 2027 · GPA 3.94" },
+  {
+    k: "Education",
+    v: "B.S. Computer Science, Minor in Business, UT Austin · May 2027 · GPA 3.94",
+  },
   { k: "Recent", v: "Software Engineering Intern, Progress Rail (Caterpillar) · Summer 2026" },
-  { k: "Languages", v: "Rust, C, Java, Python, JavaScript" },
-  { k: "Tools", v: "React, Flask, Spring, PostgreSQL, Docker, AWS" },
+  { k: "Languages", v: "TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL, HTML/CSS" },
+  { k: "Frameworks", v: "Spring, React, Flask, Node.js" },
+  { k: "Databases", v: "PostgreSQL, Firestore, Redis" },
+  {
+    k: "Tools",
+    v: "Docker, Kubernetes, GKE, AWS, Postman, Linux, Git, Claude Code, GitHub Copilot, Jira",
+  },
+  { k: "Libraries", v: "Pandas, NumPy, PyTorch, SQLAlchemy, Tokio" },
+  {
+    k: "Coursework",
+    v: "Software Engineering, Data Structures, Algorithms, Cloud Native Computing, Machine Learning",
+  },
 ];
 
 export default function ResumePage() {

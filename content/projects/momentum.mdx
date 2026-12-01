@@ -1,12 +1,12 @@
 ---
 title: "Momentum"
 slug: "momentum"
-blurb: "A macOS menu-bar app and iPhone companion for distracted minds: one next step on screen, zero-click capture, and sync over local Wi-Fi."
-summary: "Momentum shows exactly one next step instead of a list, captures stray thoughts from a global hotkey, and asks for a breadcrumb every time a session ends so the next start is free. The Mac and iPhone apps each keep their own SQLite store and sync over local Wi-Fi, with no accounts and no cloud."
+blurb: "A macOS and iOS app for distracted minds, built on a shared Swift core with zero dependencies: one next step on screen, zero-click capture, and offline-first sync between devices."
+summary: "Momentum shows exactly one next step instead of a list, captures stray thoughts from a global hotkey, and asks for a breadcrumb every time a session ends so the next start is free. The macOS and iOS apps share one Swift core, keep their own SQLite stores, and sync offline-first over a custom REST API. Average focus time went from 2 to 4 hours a day."
 timeframe: "Summer 2026"
 role: "Solo: product, macOS and iOS apps, sync"
 stack: ["Swift", "SwiftUI", "SQLite"]
-metrics: []
+metrics: ["Focus time up from 2 to 4 hrs/day", "40+ unit and integration tests", "Zero dependencies"]
 repo: "https://github.com/aarnawa/momentum"
 demo: null
 featured: true
@@ -19,8 +19,10 @@ Most productivity apps are lists, and a list asks you to choose. Choosing is
 exactly where a distracted mind stalls. Momentum is built around the opposite
 idea: open it and it answers one question, *what now?*, with a single card.
 
-It is a macOS menu-bar app with an iPhone companion, written in Swift and
-SwiftUI, and it is the app I actually use every day.
+It is a macOS menu-bar app with an iOS companion, both built on one shared Swift
+core with zero third-party dependencies, and it is the app I actually use every
+day. By its own in-app statistics, my average focus time went from about 2 hours
+a day to 4.
 
 ## Approach
 
@@ -36,26 +38,31 @@ that never shows a count.
 **End sessions well.** Stopping prompts for a breadcrumb: where exactly to pick
 up next time. If a session runs long, a gentle check-in appears, and if nobody
 answers it the session ends *backdated to when the prompt appeared*, so
-wandering off never inflates the recorded time. Time the Mac spends asleep
-doesn't count either.
+wandering off never inflates the recorded time. Session tracking recovers from
+sleep, reboots, and crashes, and time the Mac spends asleep doesn't count.
 
 **No guilt surfaces.** Paused projects are "resting," not abandoned. There are no
 overdue badges or red numbers, and the weekly win total is the only count in
 the app.
 
-## The hard part: sync without a server
+**Boring, portable data.** I designed the database schema and a versioned JSON
+API contract (UUIDv7 keys, microsecond UTC timestamps) that's used both for
+export and for sync. SQLite is called directly through its C API rather than a
+wrapper.
+
+## The hard part: offline-first sync
 
 I wanted the phone and the Mac to agree without accounts or a cloud. Each
-device owns its own SQLite file. The Mac runs a small HTTP server, advertised
-over Bonjour, and the iPhone finds it on the same Wi-Fi and authenticates with a
-one-time pairing code.
+device owns its own SQLite file and works fully offline. The Mac runs a small
+REST API, advertised over Bonjour, and the iPhone finds it on the same Wi-Fi and
+authenticates with a one-time pairing code.
 
 The two sides swap full JSON snapshots and merge them. Projects and actions are
 last-write-wins by `updated_at`. Some fields can only move one way (a session
 that has ended can't be un-ended, an archived inbox item can't come back), and
 deletions travel as tombstones so they propagate instead of being resurrected by
-the other device. The merge rules are covered by integration tests that sync over
-real TCP on localhost, not mocks.
+the other device. The merge rules are part of 40+ unit and integration tests,
+and the sync tests run over real TCP on localhost, not mocks.
 
 ## Takeaways
 

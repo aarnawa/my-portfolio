@@ -20,8 +20,10 @@ export default function LinksPage() {
         <LinkRows />
       </div>
       <p className="pt-10 text-[13px] text-faint">
-        Rust, C, Java, Python, JavaScript, React, Flask, Spring, PostgreSQL,
-        Docker, AWS. B.S. Computer Science, UT Austin, May 2027.
+TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL · Spring,
+        React, Flask, Node.js · PostgreSQL, Firestore, Redis · Docker,
+        Kubernetes, GKE, AWS, Linux · PyTorch, Pandas, Tokio. B.S. Computer
+        Science, Minor in Business, UT Austin, May 2027, GPA 3.94.
       </p>
     </main>
   );

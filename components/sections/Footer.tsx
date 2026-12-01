@@ -6,7 +6,7 @@ export default function Footer() {
       <SectionHead id="contact-title">Contact</SectionHead>
       <a
         href="mailto:aarnawakoirala@gmail.com"
-        className="font-display font-extrabold tracking-[-0.04em] text-[1.6rem] sm:text-[3.4rem] leading-none text-ink hover:text-accent break-words transition-colors"
+        className="font-display font-extrabold tracking-[-0.035em] text-[1.45rem] sm:text-[2.4rem] leading-none text-ink hover:text-accent break-words transition-colors"
       >
         aarnawakoirala@gmail.com
       </a>
@@ -25,8 +25,10 @@ export default function Footer() {
         </a>
       </p>
       <p className="max-w-[90ch] text-[13px] leading-relaxed text-faint">
-        Rust, C, Java, Python, JavaScript, React, Flask, Spring, PostgreSQL,
-        Docker, AWS. B.S. Computer Science, UT Austin, May 2027, GPA 3.94.
+TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL · Spring,
+        React, Flask, Node.js · PostgreSQL, Firestore, Redis · Docker,
+        Kubernetes, GKE, AWS, Linux · PyTorch, Pandas, Tokio. B.S. Computer
+        Science, Minor in Business, UT Austin, May 2027, GPA 3.94.
       </p>
     </footer>
   );
