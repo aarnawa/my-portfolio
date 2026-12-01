@@ -80,7 +80,17 @@ export default async function AdventPage({ searchParams }: PageProps<"/advent">)
           <p className="max-w-[560px] text-[15px] leading-relaxed text-cream/70">
             A new door opens every night at midnight {ADVENT_TZ_LABEL}. Behind
             each one is something I built that day: a toy, a tool, a weird idea.
-            Locked doors stay locked on the server, so no peeking.
+            Locked doors stay locked on the server, so no peeking. Every
+            day&apos;s code is in{" "}
+            <a
+              href="https://github.com/aarnawa/advent-2026"
+              target="_blank"
+              rel="noreferrer"
+              className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+            >
+              aarnawa/advent-2026
+            </a>
+            .
           </p>
           <Link
             href="/"
