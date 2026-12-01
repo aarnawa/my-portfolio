@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --ground: #f1f2f4;
-  --card: #ffffff;
-  --ink: #1a1b1e;
-  --dim: #4e5054;
-  --faint: #85878c;
-  --whisper: #a5a7ac;
-  --line: #dcdde0;
-  --accent: #d92d20;
-  --accent-deep: #a32115;
+  /* Periwinkle: a lavender page, navy type, and a stack of blue bands. */
+  --ground: #ede8f5; /* lavender */
+  --card: #f9f7fd;
+  --ink: #1c2452; /* navy, the palette's deep blue taken darker for body text */
+  --dim: #3a4675;
+  --faint: #3a4675;
+  --whisper: #5b6894;
+  --line: #adbbda; /* periwinkle */
+  --accent: #3d52a0; /* deep blue */
+  --accent-deep: #2c3d80;
+  --cornflower: #7091e6;
+  --slate: #8697c4;
+  --periwinkle: #adbbda;
 
   /* Advent: a red-on-red paper calendar at night. */
   --night: #2a0907;
@@ -32,6 +36,9 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
+  --color-cornflower: var(--cornflower);
+  --color-slate: var(--slate);
+  --color-periwinkle: var(--periwinkle);
   --color-night: var(--night);
   --color-night-2: var(--night-2);
   --color-berry: var(--berry);
@@ -44,7 +51,12 @@
   --font-sans: var(--font-instrument);
   --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-jetbrains);
-  --shadow-card: 0 1px 2px rgba(20, 21, 24, 0.06);
+  --shadow-card: 0 1px 2px rgba(28, 36, 82, 0.06);
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -55,8 +67,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--ink);
+  color: var(--ground);
 }
 
 @layer components {
@@ -64,9 +76,9 @@ body {
 
   .key {
     --key-top: #ffffff;
-    --key-bottom: #f2f2f4;
-    --key-edge: #d6d7da;
-    --key-side: #bfc0c5;
+    --key-bottom: #f3f0fa;
+    --key-edge: #adbbda;
+    --key-side: #8697c4;
     --key-ink: var(--ink);
     --key-legend: var(--faint);
     position: relative;
@@ -82,7 +94,7 @@ body {
     color: var(--key-ink);
     box-shadow:
       0 4px 0 var(--key-side),
-      0 6px 12px rgba(20, 21, 24, 0.1),
+      0 6px 12px rgba(28, 36, 82, 0.1),
       inset 0 1px 0 rgba(255, 255, 255, 0.7);
     transform: translateY(0);
     transition:
@@ -95,7 +107,7 @@ body {
     transform: translateY(-1px);
     box-shadow:
       0 5px 0 var(--key-side),
-      0 8px 16px rgba(20, 21, 24, 0.12),
+      0 8px 16px rgba(28, 36, 82, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.7);
   }
   .key:active,
@@ -103,7 +115,7 @@ body {
     transform: translateY(4px);
     box-shadow:
       0 0 0 var(--key-side),
-      0 1px 2px rgba(20, 21, 24, 0.12),
+      0 1px 2px rgba(28, 36, 82, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.4);
   }
   .key:disabled {
@@ -140,10 +152,10 @@ body {
   }
 
   .key--red {
-    --key-top: #e8473a;
-    --key-bottom: #d92d20;
-    --key-edge: #c4261a;
-    --key-side: #93190f;
+    --key-top: #5068b8;
+    --key-bottom: #3d52a0;
+    --key-edge: #33468c;
+    --key-side: #1f2b5e;
     --key-ink: #fff;
     --key-legend: rgba(255, 255, 255, 0.72);
   }
@@ -184,6 +196,11 @@ body {
   }
 
   /* ---------- Hero name: letters squish on the variable width axis ---------- */
+
+  .leaf-in {
+    animation: leaf-in 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
 
   /* opsz is pinned so the name keeps the same proportions at every size */
   .squish {
@@ -351,6 +368,21 @@ body {
   }
 }
 
+@keyframes leaf-in {
+  0% {
+    transform: translateY(-0.6em) rotate(-24deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0.06em) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -360,6 +392,22 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Experience: a train that cruises, slows, stops, backs up and goes again. */
+@keyframes run {
+  0% { transform: translateX(0); opacity: 0; }
+  4% { opacity: 1; }
+  28% { transform: translateX(250px); }
+  44% { transform: translateX(320px); animation-timing-function: linear; }
+  54% { transform: translateX(320px); }
+  68% { transform: translateX(240px); }
+  76% { transform: translateX(240px); }
+  96% { opacity: 1; }
+  100% { transform: translateX(520px); opacity: 0; }
+}
+.train-run {
+  animation: run 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

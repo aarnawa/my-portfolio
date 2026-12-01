@@ -1,35 +1,114 @@
 import SectionHead from "@/components/SectionHead";
 
-const bullets = [
-  "Redesigned core calculation logic to improve simulation accuracy, adding the capability to simulate slowed, reversed, and stopped vehicles, scaling to hundreds of concurrent vehicles with under 5% performance overhead.",
-  "Shipped production features in a safety-critical Rust codebase, powering model training, batch simulation, and QA workflows used across engineering teams.",
-  "Optimized performance-critical simulation code using intrinsics, reducing CPU runtimes by 30–⁠50% and accelerating model training and developer iteration cycles.",
-  "Wrote unit and integration tests with 95% coverage by Cargo standard, validating new features against real-world data within 1% tolerance.",
+const TALOS = "https://www.progressrail.com/en/segments/rail-technology/talos";
+
+const stats = [
+  { n: "30–⁠50%", label: "less CPU time in the hot simulation paths" },
+  { n: "<5%", label: "overhead at hundreds of concurrent vehicles" },
+  { n: "95%", label: "unit and integration test coverage" },
+  { n: "1%", label: "tolerance against real-world train data" },
 ];
+
+// A train on a track that cruises, slows, stops, backs up and goes again:
+// the cases the simulator learned to handle.
+function Track() {
+  return (
+    <svg
+      viewBox="0 0 600 70"
+      className="w-full overflow-visible"
+      role="img"
+      aria-label="A train that cruises, slows, stops, reverses and moves on"
+    >
+      <line x1="0" y1="52" x2="600" y2="52" stroke="currentColor" strokeOpacity="0.5" strokeWidth="2" />
+      <line x1="0" y1="60" x2="600" y2="60" stroke="currentColor" strokeOpacity="0.5" strokeWidth="2" />
+      {Array.from({ length: 31 }, (_, i) => (
+        <line
+          key={i}
+          x1={i * 20}
+          y1="48"
+          x2={i * 20}
+          y2="64"
+          stroke="currentColor"
+          strokeOpacity="0.25"
+          strokeWidth="3"
+        />
+      ))}
+      <g className="train-run">
+        <rect x="0" y="22" width="44" height="24" rx="5" fill="#ede8f5" />
+        <rect x="6" y="27" width="12" height="8" rx="2" fill="#3d52a0" />
+        <rect x="48" y="26" width="34" height="20" rx="4" fill="#adbbda" />
+        <rect x="86" y="26" width="34" height="20" rx="4" fill="#adbbda" />
+        {[10, 34, 58, 72, 96, 110].map((cx) => (
+          <circle key={cx} cx={cx} cy="48" r="4" fill="#1c2452" />
+        ))}
+      </g>
+    </svg>
+  );
+}
 
 export default function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-6">
+    <section id="experience" aria-labelledby="experience-title">
       <SectionHead id="experience-title">Experience</SectionHead>
-      <div className="grid gap-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-10">
-        <p className="pt-1 text-[14px] text-faint tabular-nums">May–Aug 2026</p>
-        <div className="flex flex-col gap-1">
-          <h3 className="font-display font-bold tracking-[-0.025em] text-[1.45rem] sm:text-[1.8rem] leading-tight">
-            Software Engineering Intern
-          </h3>
-          <p className="text-[15.5px] text-dim">
-            Progress Rail, a Caterpillar Company · Southlake, TX
-          </p>
-          <ul className="mt-4 flex max-w-[68ch] list-disc flex-col gap-2.5 pl-5 text-[15.5px] leading-relaxed text-[#35373b] marker:text-accent">
-            {bullets.map((b) => (
-              <li key={b}>{b}</li>
+
+      <article className="overflow-hidden rounded-[28px] bg-accent text-[#ede8f5]">
+        <div className="grid gap-10 px-6 pt-8 pb-6 sm:px-12 sm:pt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <h3 className="w-fit rounded-[14px] bg-[#ede8f5] px-4 py-2.5 font-display font-extrabold tracking-[-0.035em] text-[1.7rem] sm:text-[2.6rem] lg:text-[2.15rem] xl:text-[2.3rem] leading-[1.02] text-ink">
+                Software Engineering Intern
+              </h3>
+              <p className="text-[16px] sm:text-[17px] text-[#d3dbf0]">
+                Progress Rail, a Caterpillar company. Southlake, Texas, May to
+                August 2026.
+              </p>
+            </div>
+            <p className="pt-2 font-display font-extrabold tracking-[-0.05em] text-[4rem] sm:text-[6.5rem] leading-[0.8]">
+              Talos
+            </p>
+            <p className="max-w-[46ch] text-[19px] sm:text-[21px] leading-snug">
+              Progress Rail&apos;s AI train automation system. It drives the
+              throttle and dynamic brakes, learning from how locomotive
+              engineers run a route.
+            </p>
+            <p className="max-w-[56ch] text-[16.5px] leading-relaxed text-[#d3dbf0]">
+              I worked in the safety-critical Rust simulator behind it, which
+              feeds model training, batch simulation and QA across engineering.
+              I rebuilt its core calculation logic so it can simulate slowed,
+              reversed and stopped vehicles, scaling to hundreds at once, then
+              sped up the hot-loop code with intrinsics.
+            </p>
+            <a
+              href={TALOS}
+              target="_blank"
+              rel="noreferrer"
+              className="w-fit font-semibold underline decoration-2 underline-offset-[5px] decoration-[#ede8f5]/40 hover:decoration-[#ede8f5]"
+            >
+              See Talos at Progress Rail
+            </a>
+          </div>
+
+          <dl className="grid grid-cols-2 gap-3 self-start">
+            {stats.map((s) => (
+              <div
+                key={s.n}
+                className="flex flex-col gap-2 rounded-[18px] bg-[#ede8f5]/10 p-5 sm:p-6"
+              >
+                <dt className="font-display font-extrabold tracking-[-0.04em] text-[2.4rem] sm:text-[3.2rem] leading-none tabular-nums">
+                  {s.n}
+                </dt>
+                <dd className="text-[14.5px] leading-snug text-[#d3dbf0]">
+                  {s.label}
+                </dd>
+              </div>
             ))}
-          </ul>
-          <p className="mt-4 text-[14px] font-semibold text-accent-deep">
-            Rust, intrinsics · 30–⁠50% less CPU time · under 5% overhead · 95% test coverage
-          </p>
+          </dl>
         </div>
-      </div>
+
+        <div className="px-6 pb-8 pt-4 text-[#adbbda] sm:px-12 sm:pb-10">
+          <Track />
+        </div>
+      </article>
     </section>
   );
 }

@@ -4,6 +4,14 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/sections/Footer";
 import { getAllProjects } from "@/lib/projects";
 
+const bands = [
+  { bg: "#3d52a0", fg: "#ede8f5", soft: "#d3dbf0" }, // deep blue
+  { bg: "#7091e6", fg: "#1c2452", soft: "#1c2452" }, // cornflower
+  { bg: "#adbbda", fg: "#1c2452", soft: "#2c3d80" }, // periwinkle
+  { bg: "#8697c4", fg: "#1c2452", soft: "#1c2452" }, // slate
+  { bg: "#1c2452", fg: "#ede8f5", soft: "#adbbda" }, // navy
+];
+
 export const metadata: Metadata = {
   title: "Work",
   description: "Selected systems and full-stack projects by Aarnawa Koirala.",
@@ -18,31 +26,31 @@ export default function ProjectsPage() {
       <h1 className="font-display font-extrabold tracking-[-0.045em] leading-[0.9] text-6xl sm:text-8xl pt-14 pb-10 sm:pt-20">
         Work
       </h1>
-      <ul className="flex max-w-[980px] flex-col border-t-2 border-ink">
-        {projects.map((p) => (
-          <li key={p.slug} className="border-b border-line">
-            <Link
-              href={`/projects/${p.slug}`}
-              className="group grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-2 py-6"
-            >
-              <span className="font-display font-bold tracking-[-0.03em] text-[1.75rem] sm:text-[2.2rem] leading-none group-hover:text-accent transition-colors">
-                {p.title}
-              </span>
-              <span className="pt-1.5 text-[13px] text-faint tabular-nums">
-                {p.timeframe}
-              </span>
-              <span className="col-span-2 max-w-[62ch] text-[15.5px] leading-relaxed text-dim">
-                {p.blurb}
-              </span>
-              <span className="col-span-2 text-[13px] text-faint">
-                {p.stack.join(", ")}
-                {p.metrics.length > 0 && (
-                  <span className="text-accent-deep"> · {p.metrics.join(", ")}</span>
-                )}
-              </span>
-            </Link>
-          </li>
-        ))}
+      <ul className="mx-[calc(50%-50vw)]">
+        {projects.map((p, i) => {
+          const band = bands[i % bands.length];
+          return (
+            <li key={p.slug} style={{ backgroundColor: band.bg, color: band.fg }}>
+              <Link
+                href={`/projects/${p.slug}`}
+                className="group mx-auto grid w-full max-w-[1200px] gap-x-6 gap-y-3 px-5 py-9 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-12 sm:py-12"
+              >
+                <span className="font-display font-extrabold tracking-[-0.04em] text-[2rem] sm:text-[3rem] leading-[0.95] transition-[font-variation-settings] duration-300 [font-variation-settings:'wdth'_100] group-hover:[font-variation-settings:'wdth'_85]">
+                  {p.title}
+                </span>
+                <span className="text-[15px] tabular-nums sm:pt-3" style={{ color: band.soft }}>
+                  {p.timeframe}
+                </span>
+                <span className="max-w-[62ch] text-[17px] leading-relaxed sm:col-span-2">
+                  {p.blurb}
+                </span>
+                <span className="text-[15px] sm:col-span-2" style={{ color: band.soft }}>
+                  {p.stack.join(", ")}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
       <Footer />
     </main>

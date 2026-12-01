@@ -46,10 +46,10 @@ export default function AdventSticker() {
         <span className="text-gold text-[15px] font-medium">peek inside</span>
       </span>
       {/* the door */}
-      <span className="door-leaf absolute inset-0 rounded-[16px] bg-accent perf overflow-hidden shadow-[0_10px_24px_-14px_rgba(163,33,21,0.6)] group-hover:[transform:rotateY(-26deg)]">
+      <span className="door-leaf absolute inset-0 rounded-[16px] bg-accent perf overflow-hidden shadow-[0_14px_28px_-16px_rgba(28,36,82,0.7)] group-hover:[transform:rotateY(-26deg)]">
         <span
           aria-hidden
-          className="absolute right-6 -bottom-9 lg:bottom-auto lg:right-2 lg:-top-14 font-display font-extrabold leading-none tracking-[-0.06em] text-[170px] lg:text-[270px] text-[#c22417] [font-variation-settings:'wdth'_75] select-none"
+          className="absolute right-6 -bottom-9 lg:bottom-auto lg:right-2 lg:-top-14 font-display font-extrabold leading-none tracking-[-0.06em] text-[170px] lg:text-[270px] text-[#2c3d80] [font-variation-settings:'wdth'_75] select-none"
         >
           {numeral}
         </span>

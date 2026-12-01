@@ -1,35 +1,47 @@
-import SectionHead from "@/components/SectionHead";
-
+// The page ends on a navy band, the one place the lavender flips.
 export default function Footer() {
   return (
-    <footer className="flex flex-col gap-6 pt-24 sm:pt-32">
-      <SectionHead id="contact-title">Contact</SectionHead>
-      <a
-        href="mailto:aarnawakoirala@gmail.com"
-        className="font-display font-extrabold tracking-[-0.035em] text-[1.45rem] sm:text-[2.4rem] leading-none text-ink hover:text-accent break-words transition-colors"
-      >
-        aarnawakoirala@gmail.com
-      </a>
-      <p className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-dim">
-        <a
-          href="https://github.com/aarnawa"
-          className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+    <footer className="mt-28 sm:mt-36 -mb-16 sm:-mb-22 mx-[calc(50%-50vw)] bg-ink text-ground">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-7 px-5 py-16 sm:px-12 sm:py-24">
+        <h2
+          id="contact-title"
+          className="font-display font-extrabold tracking-[-0.045em] text-[3rem] sm:text-[4.6rem] leading-[0.88]"
         >
-          github.com/aarnawa
-        </a>
+          Say hi
+        </h2>
         <a
-          href="https://linkedin.com/in/aarnawa"
-          className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+          href="mailto:aarnawakoirala@gmail.com"
+          className="w-fit font-display font-bold tracking-[-0.03em] text-[1.45rem] sm:text-[2.4rem] leading-none text-card underline decoration-2 underline-offset-[8px] decoration-ground/40 hover:decoration-ground break-words"
         >
-          linkedin.com/in/aarnawa
+          aarnawakoirala@gmail.com
         </a>
-      </p>
-      <p className="max-w-[90ch] text-[13px] leading-relaxed text-faint">
-TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL · Spring,
-        React, Flask, Node.js · PostgreSQL, Firestore, Redis · Docker,
-        Kubernetes, GKE, AWS, Linux · PyTorch, Pandas, Tokio. B.S. Computer
-        Science, Minor in Business, UT Austin, May 2027, GPA 3.94.
-      </p>
+        <p className="flex flex-wrap gap-x-6 gap-y-1 text-[16px]">
+          <a
+            href="https://github.com/aarnawa"
+            className="underline decoration-ground/40 underline-offset-4 hover:decoration-ground"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/aarnawa"
+            className="underline decoration-ground/40 underline-offset-4 hover:decoration-ground"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="/resume"
+            className="underline decoration-ground/40 underline-offset-4 hover:decoration-ground"
+          >
+            Resume
+          </a>
+        </p>
+        <p className="max-w-[75ch] pt-4 text-[14px] leading-relaxed text-card/75">
+          I work mostly in Rust, TypeScript, Java, Python, C and Swift, with
+          Spring, React, Flask and Node.js, on PostgreSQL, Firestore and Redis,
+          and ship with Docker, Kubernetes and AWS. Computer Science with a
+          Business minor at UT Austin, May 2027.
+        </p>
+      </div>
     </footer>
   );
 }

@@ -13,7 +13,7 @@ const tones: Record<PostCard["cover"]["tone"], string> = {
   ink: "bg-ink text-white",
   red: "bg-accent text-white",
   paper: "bg-ground text-ink",
-  blush: "bg-[#f6d9d3] text-accent-deep",
+  blush: "bg-[#dfe4f4] text-accent-deep",
 };
 
 // Tween scrollLeft by hand: smooth scrolling on a snap container is
@@ -148,13 +148,12 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
       <section id="writing" aria-labelledby="writing-title" className="flex flex-col gap-6">
         <SectionHead
           id="writing-title"
-          aside={<span className="font-mono text-[11px] tabular-nums">posts[0..0) of 0</span>}
         >
           Writing
         </SectionHead>
         <p className="text-[1.25rem] sm:text-[1.5rem] leading-snug tracking-[-0.01em] text-dim">
           Nothing here yet. The first post is on its way.
-          <span className="caret ml-1.5 inline-block h-[1em] w-[0.5ch] align-[-0.12em] bg-accent" />
+          <span className="caret ml-1.5 inline-block h-[1em] w-[0.5ch] align-[-0.12em] bg-ink" />
         </p>
       </section>
     );
@@ -165,8 +164,8 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
       <SectionHead
         id="writing-title"
         aside={
-          <span className="font-mono text-[11px] tabular-nums">
-            window = posts[{lo}..{hi}) of {total}
+          <span className="text-[14px] text-dim tabular-nums">
+            {Math.min(lo + 1, posts.length)} to {Math.min(hi, posts.length)} of {posts.length}
           </span>
         }
       >
@@ -238,7 +237,7 @@ export default function BlogWindow({ posts }: { posts: PostCard[] }) {
             <Link
               href={`/blog/${p.slug}`}
               draggable={false}
-              className="group flex h-full flex-col overflow-hidden border border-line bg-white transition-colors hover:border-ink"
+              className="group flex h-full flex-col overflow-hidden rounded-[18px] bg-card transition-transform duration-300 hover:-rotate-1"
             >
               <div
                 className={`relative flex aspect-[16/10] items-end p-5 ${tones[p.cover.tone]}`}

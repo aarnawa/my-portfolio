@@ -19,11 +19,10 @@ export default function LinksPage() {
       <div>
         <LinkRows />
       </div>
-      <p className="pt-10 text-[13px] text-faint">
-TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL · Spring,
-        React, Flask, Node.js · PostgreSQL, Firestore, Redis · Docker,
-        Kubernetes, GKE, AWS, Linux · PyTorch, Pandas, Tokio. B.S. Computer
-        Science, Minor in Business, UT Austin, May 2027, GPA 3.94.
+      <p className="max-w-[75ch] pt-10 text-[15px] leading-relaxed text-dim">
+        I work mostly in Rust, TypeScript, Java, Python, C and Swift, with
+        Spring, React, Flask and Node.js, on PostgreSQL, Firestore and Redis,
+        and ship with Docker, Kubernetes and AWS.
       </p>
     </main>
   );

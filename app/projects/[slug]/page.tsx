@@ -77,7 +77,7 @@ export default async function ProjectPage({
           )}
         </header>
         {Diagram && (
-          <div className="diagram-live border border-line bg-white p-5 sm:p-8 mb-2">
+          <div className="diagram-live rounded-[18px] bg-[#f9f7fd] p-5 sm:p-8 mb-2">
             <Diagram />
           </div>
         )}

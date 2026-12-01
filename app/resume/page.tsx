@@ -12,9 +12,9 @@ const PDF = "/Aarnawa_Koirala_Resume.pdf";
 const facts = [
   {
     k: "Education",
-    v: "B.S. Computer Science, Minor in Business, UT Austin · May 2027 · GPA 3.94",
+    v: "B.S. Computer Science, Minor in Business, UT Austin, May 2027, GPA 3.94",
   },
-  { k: "Recent", v: "Software Engineering Intern, Progress Rail (Caterpillar) · Summer 2026" },
+  { k: "Recent", v: "Software Engineering Intern, Progress Rail (Caterpillar), Summer 2026" },
   { k: "Languages", v: "TypeScript, JavaScript, Java, Python, Rust, C, Swift, SQL, HTML/CSS" },
   { k: "Frameworks", v: "Spring, React, Flask, Node.js" },
   { k: "Databases", v: "PostgreSQL, Firestore, Redis" },
@@ -43,9 +43,9 @@ export default function ResumePage() {
               One page. The short version is below; the PDF has the rest.
             </p>
           </div>
-          <dl className="flex flex-col border-t-2 border-ink">
+          <dl className="flex flex-col">
             {facts.map((f) => (
-              <div key={f.k} className="flex flex-col gap-1 border-b border-line py-3.5">
+              <div key={f.k} className="flex flex-col gap-1 py-3">
                 <dt className="text-[13px] text-faint">
                   {f.k}
                 </dt>
@@ -66,7 +66,7 @@ export default function ResumePage() {
         </aside>
 
         <div>
-          <div className="relative rounded-[6px] bg-white p-2 shadow-[0_1px_2px_rgba(20,21,24,0.06),0_30px_60px_-30px_rgba(20,21,24,0.35)] ring-1 ring-black/[0.05] lg:rotate-[0.6deg] transition-transform duration-500 hover:rotate-0">
+          <div className="relative rounded-[6px] bg-white p-2 shadow-[0_1px_2px_rgba(28,36,82,0.06),0_30px_60px_-30px_rgba(28,36,82,0.35)] ring-1 ring-black/[0.05] lg:rotate-[0.6deg] transition-transform duration-500 hover:rotate-0">
             <object
               data={`${PDF}#view=FitH&toolbar=0`}
               type="application/pdf"

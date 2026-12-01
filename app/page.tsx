@@ -20,13 +20,13 @@ export default function Home() {
   const posts = getAllPosts().map(toCard);
 
   return (
-    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-6 sm:pt-10 pb-16 sm:pb-22 overflow-x-clip">
+    <main className="mx-auto w-full max-w-[1200px] px-5 sm:px-12 pt-6 sm:pt-10 pb-16 sm:pb-22">
       <Nav />
       <Hero />
       <div className="flex flex-col gap-20 sm:gap-24">
         <BlogWindow posts={posts} />
-        <Work items={projects} />
         <Experience />
+        <Work items={projects} />
       </div>
       <Footer />
     </main>
