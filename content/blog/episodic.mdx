@@ -1,0 +1,60 @@
+---
+title: "Episodic: Letterboxd, but for shows"
+slug: "episodic"
+date: "2026-12-02"
+summary: "Day 2 of my advent calendar. I picked the architecture, let Claude do the implementation, and ended the day with a place to talk about every episode."
+tags: ["Advent", "Claude"]
+cover:
+  glyph: "S1E1: Episodic"
+  tone: "ink"
+pinned: false
+draft: false
+---
+
+<Shot src="/blog/episodic/tonight.jpg" width="1920" height="1290" alt="Episodic's home page, with tonight's Abbott Elementary episode and a list of active discussions" caption="The home page: what aired tonight, and what people are talking about." />
+
+## Motivation
+
+More than once I have tried to open up Letterboxd to rate a show that I just finished watching, only to get reminded again that Letterboxd is just for movies. So I wanted to create this clone, but with a twist.
+
+This idea was inspired by reality TV shows like Love Island, Traitors, and Love is Blind, where we see people on Twitter and other discussion forums chatting about everything that had just happened in the show. Whether it's another scandal or an unexpected breakup, it can be very entertaining to see others' reactions to these events.
+
+So I decided to create an app geared towards this specifically. There are shows on Netflix that release by the season, and there are other shows that release per episode. Hop into this app and see exactly what people are saying!
+
+<Shot src="/blog/episodic/thread.jpg" width="1920" height="1717" alt="The discussion thread for The Bear season 2 episode 6, next to an overview and a ratings chart" caption="An episode's thread, with an overview and ratings on the side. The people and posts are made up for the demo." />
+
+## Implementation
+
+This was a one day project where I chose the architecture and allowed Claude to take full rein of implementation. I wanted to see just what Claude was capable of.
+
+- **Model:** Opus 5.5 (Effort: Extra)
+- **Plugins/Skills:** Impeccable
+- **Time spent:** 4 hours
+
+Most projects, I have a decent idea of what exactly I want to build and how. For this one, I just had one general idea. It started with this prompt, where I used Claude in plan mode:
+
+> Letterboxd style app but for shows, where it's more like an accessible forum for users to talk about each episode and discuss. Let me choose every high level architectural decisions
+
+The reason I did this is because I'm seeing a trend where most people are saying that the role of a software engineer is changing from implementation to more of a manager type role. I wanted to have at least some control over how this app was being created.
+
+That one prompt ran over one hour (which includes the time I spent deciding the architecture), and that was just for the plan. Most of my work was done after that. The rest of the time was spent with Claude. My favorite part was near the end, where I got to decide the style for the website/app.
+
+<Shot src="/blog/episodic/shows.jpg" width="1920" height="1290" alt="The Shows page, a grid of TV shows with posters and ratings" caption="Browsing shows. Posters and show data come from TVmaze under CC BY-SA." />
+
+## Challenges
+
+- I believe this could have gone a lot quicker. It was a busy day, since I had class in the morning, an exam the next day that I had to study for, a group project that I had to complete since I was a "blocker", and a closing shift at Jo's till 9pm.
+- In some of the options for architectural decisions, I didn't really understand the tradeoffs or what would have been a good choice, and I don't think there is really any way for me to determine what worked best. This is where these short term projects lack in terms of education, since I don't exactly learn the tradeoffs properly.
+- There was one point in the process where everything just stopped working. It was due to my Mac's disk space, which this project was consuming a lot of due to test builds.
+- I didn't want this to just be an exact clone, so I wasn't entirely sure how to differentiate it from just Reddit, IMDb, or Letterboxd.
+- I used a lot of tokens for just this project. I did use Claude for other things throughout the day, but by the end of the day, 25% of my weekly limit was used up when it had just reset that morning. Most of that was for this project.
+- I had to release this a day late because of poor time management skills and daily usage limits being hit.
+
+<Shot src="/blog/episodic/episode.jpg" width="1920" height="1290" alt="A Breaking Bad episode page where the discussion thread is hidden behind a Turn it over button" caption="Threads stay face down until you choose to turn them over, so nothing gets spoiled." />
+
+## Things I would do differently
+
+- Write better and more guided prompts. Honestly, I wanted the website to be more of a discussion/chat room type vibe.
+- Note the challenges I come across as I see them. I had to go back and look at all my prompts to recall my challenges.
+- If it was a project that spanned more than a few weeks, I would work on each part of the architecture more thoroughly. I've worked on certain features such as account authentication, but I would like to explore different options such as microservices vs monoliths.
+- I saw somewhere about using an "advisor" tool for Claude that cuts down on token usage. There are also other things such as code graphs (which mostly benefit an already written large codebase). I want to experiment with these and see how they affect token usage.

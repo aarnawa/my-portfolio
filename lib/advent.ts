@@ -25,6 +25,10 @@ const entrySchema = z.object({
   tags: z.array(z.string()).default([]),
   repo: z.url().nullable().default(null),
   demo: z.url().nullable().default(null),
+  // Shows a "Source soon" placeholder while there is no repo yet.
+  repoSoon: z.boolean().default(false),
+  // Slug of a post in content/blog.
+  post: z.string().regex(/^[a-z0-9-]+$/).nullable().default(null),
 });
 
 export type AdventEntry = z.infer<typeof entrySchema> & {
@@ -122,6 +126,8 @@ export function getAdventCalendar(now: Date): AdventCalendar {
             tags: found.tags,
             repo: found.repo,
             demo: found.demo,
+            repoSoon: found.repoSoon,
+            post: found.post,
           }
         : null;
       doors.push({ day, state: "open", entry });

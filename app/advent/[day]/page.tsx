@@ -73,7 +73,7 @@ export default async function AdventDayPage({
         <article className="grid gap-10 pt-8 lg:grid-cols-[auto_1fr] lg:gap-16">
           <div
             aria-hidden
-            className="font-display font-extrabold leading-[0.78] tracking-[-0.06em] text-[11rem] sm:text-[16rem] [font-variation-settings:'wdth'_75] text-accent select-none"
+            className="font-display font-extrabold leading-[0.78] tracking-[-0.06em] text-[11rem] sm:text-[16rem] [font-variation-settings:'wdth'_75] text-berry select-none"
           >
             {day}
           </div>
@@ -115,10 +115,25 @@ export default async function AdventDayPage({
                     ))}
                   </ul>
                 )}
-                {(view.entry.demo || view.entry.repo) && (
-                  <div className="flex gap-3 pt-2">
+                {(view.entry.demo || view.entry.repo || view.entry.repoSoon || view.entry.post) && (
+                  <div className="flex flex-wrap gap-3 pt-2">
                     {view.entry.demo && <KeyLink href={view.entry.demo}>Try it</KeyLink>}
-                    {view.entry.repo && <KeyLink href={view.entry.repo}>Source</KeyLink>}
+                    {view.entry.post && (
+                      <Link href={`/blog/${view.entry.post}`} className="key">
+                        <span className="key-legend">¶</span>
+                        <span className="key-label">Read the post</span>
+                      </Link>
+                    )}
+                    {view.entry.repo ? (
+                      <KeyLink href={view.entry.repo}>Source</KeyLink>
+                    ) : (
+                      view.entry.repoSoon && (
+                        <span className="key pointer-events-none opacity-60">
+                          <span className="key-legend">…</span>
+                          <span className="key-label">Source soon</span>
+                        </span>
+                      )
+                    )}
                   </div>
                 )}
                 {view.entry.body && (
