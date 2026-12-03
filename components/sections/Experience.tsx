@@ -72,9 +72,9 @@ export default function Experience() {
               engineers run a route.
             </p>
             <p className="max-w-[56ch] text-[16.5px] leading-relaxed text-[#d3dbf0]">
-              I worked in the safety-critical Rust simulator behind it, which
-              feeds model training, batch simulation and QA across engineering.
-              I rebuilt its core calculation logic so it can simulate slowed,
+              As part of the team building it, I worked on a significant piece:
+              the safety-critical Rust simulation that feeds model training,
+              batch simulation and QA across engineering. I rebuilt its core calculation logic so it can simulate slowed,
               reversed and stopped vehicles, scaling to hundreds at once, then
               sped up the hot-loop code with intrinsics.
             </p>
