@@ -58,3 +58,16 @@ That one prompt ran over one hour (which includes the time I spent deciding the 
 - Note the challenges I come across as I see them. I had to go back and look at all my prompts to recall my challenges.
 - If it was a project that spanned more than a few weeks, I would work on each part of the architecture more thoroughly. I've worked on certain features such as account authentication, but I would like to explore different options such as microservices vs monoliths.
 - I saw somewhere about using an "advisor" tool for Claude that cuts down on token usage. There are also other things such as code graphs (which mostly benefit an already written large codebase). I want to experiment with these and see how they affect token usage.
+
+## How to reduce token usage
+
+After finishing, I asked Claude what the single most useful thing I could have done to use fewer tokens. Here's what it said.
+
+**Split the build into several short sessions instead of one long one.** Every step Claude takes re-reads the whole conversation so far. My conversation got so long that it filled up and had to be summarized more than once, and late in a session like that, one small step costs about ten times what it would at the start of a fresh one. The plan already had eight build steps. Running each one in a new session that starts from the plan file and a short notes file would have done the same work for a lot less.
+
+Smaller things that also help:
+
+- **Use Sonnet for building and Opus for planning.** I ran Opus the whole time, and it uses up limits faster.
+- **Run the heavy checks once at the end.** Load tests, 74 browser tests and page speed tests ran several times, and each run's output went back into the conversation.
+- **Turn off connectors you don't need for coding.** Google Drive, Chrome, computer use, the iOS simulator and others added about 21,000 tokens of tool descriptions to every step.
+- **Start smaller.** Six services plus Kubernetes, benchmarks and browser tests is a lot for one go. Building the core app first and adding the rest later costs a fraction as much.
