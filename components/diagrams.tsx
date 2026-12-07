@@ -114,10 +114,59 @@ function InterfaceDiagram() {
   );
 }
 
+function EpisodicDiagram() {
+  const svcs = ["identity", "catalog", "journal", "discussion", "insight"];
+  return (
+    <svg viewBox="0 0 620 160" className="w-full max-w-[620px]" role="img" aria-label="The Next.js website calls a Fastify gateway, which routes to five services that share Postgres and Redis">
+      <rect x="10" y="14" width="130" height="46" rx="3" fill="none" stroke="#1c2452" strokeWidth="1.2" />
+      <text x="75" y="34" textAnchor="middle" fontSize="13" fill="#1c2452" fontWeight="600">Website</text>
+      <text x="75" y="49" textAnchor="middle" fontSize="10" fill="#8697c4">Next.js</text>
+      <line x1="140" y1="37" x2="209" y2="37" stroke="#1c2452" strokeWidth="1.2" />
+      <path d="M209 37 l-8 -4 v8 z" fill="#1c2452" />
+      <rect x="215" y="14" width="130" height="46" rx="3" fill="#dfe4f4" stroke="#1c2452" strokeWidth="1.2" />
+      <text x="280" y="34" textAnchor="middle" fontSize="13" fill="#1c2452" fontWeight="600">Gateway</text>
+      <text x="280" y="49" textAnchor="middle" fontSize="10" fill="#8697c4">Fastify</text>
+      <text x="177" y="9" textAnchor="middle" fontSize="10" fill="#3a4675">REST · live posts over SSE</text>
+      <line x1="280" y1="60" x2="280" y2="80" stroke="#1c2452" strokeWidth="1.2" />
+      <line x1="66" y1="80" x2="554" y2="80" stroke="#1c2452" strokeWidth="1.2" />
+      {svcs.map((s, i) => (
+        <g key={s}>
+          <line x1={66 + i * 122} y1="80" x2={66 + i * 122} y2="92" stroke="#1c2452" strokeWidth="1.2" />
+          <rect x={10 + i * 122} y="92" width="112" height="30" rx="3" fill="none" stroke="#1c2452" strokeWidth="1.2" />
+          <text x={66 + i * 122} y="112" textAnchor="middle" fontSize="12" fill="#1c2452" fontWeight="600">{s}</text>
+        </g>
+      ))}
+      <text x="310" y="148" textAnchor="middle" fontSize="12" fill="#3d52a0" fontWeight="600">one Postgres, a schema per service · events on Redis Streams</text>
+    </svg>
+  );
+}
+
+function AdventDiagram() {
+  return (
+    <svg viewBox="0 0 620 150" className="w-full max-w-[620px]" role="img" aria-label="Twenty-five doors; the server sends only the doors that have unlocked by midnight Central">
+      {Array.from({ length: 25 }, (_, i) => {
+        const open = i < 7;
+        return (
+          <g key={i}>
+            <rect x={10 + i * 24} y="22" width="20" height="44" rx="2" fill={open ? "#dfe4f4" : "none"} stroke={open ? "#1c2452" : "#8697c4"} strokeWidth="1.2" strokeDasharray={open ? undefined : "3 2"} />
+            <text x={20 + i * 24} y="49" textAnchor="middle" fontSize="9" fill={open ? "#1c2452" : "#8697c4"} fontWeight="600">{i + 1}</text>
+          </g>
+        );
+      })}
+      <text x="94" y="14" textAnchor="middle" fontSize="11" fill="#3a4675">sent to the browser</text>
+      <text x="400" y="14" textAnchor="middle" fontSize="11" fill="#8697c4">never sent until midnight Central</text>
+      <path d="M10 92 h600" stroke="#3d52a0" strokeWidth="1" strokeDasharray="4 3" />
+      <text x="310" y="114" textAnchor="middle" fontSize="12" fill="#3d52a0" fontWeight="600">the server checks the date, so a future door can&apos;t be peeked at</text>
+    </svg>
+  );
+}
+
 export const diagrams: Record<string, () => React.ReactElement> = {
   pintos: PintosDiagram,
   "memory-allocator": AllocatorDiagram,
   educanation: EducanationDiagram,
   momentum: MomentumDiagram,
   interface: InterfaceDiagram,
+  episodic: EpisodicDiagram,
+  "advent-2026": AdventDiagram,
 };

@@ -1,0 +1,44 @@
+---
+title: "Advent 2026"
+slug: "advent-2026"
+blurb: "Twenty-five days, twenty-five small builds: one project a day through December, each behind a door on an advent calendar that unlocks at midnight."
+summary: "A project a day for every day of December 2026. Each build lives in one repository, and each one sits behind a door on a holiday advent calendar on this site. The doors unlock at midnight Central, and the check happens on the server, so nobody can peek ahead."
+timeframe: "December 2026"
+role: "Solo: every build, plus the calendar"
+stack: ["Next.js", "TypeScript", "Rust"]
+metrics: ["25 builds in 25 days", "Doors unlock on the server", "A write-up for each day"]
+repo: "https://github.com/aarnawa/advent-2026"
+demo: "https://aarnawaportfolio.xyz/advent"
+featured: true
+order: 2
+---
+
+## Context
+
+I wanted a reason to build something new every day for a month, and a place for
+the results to live. December has a natural countdown, so the projects became an
+advent calendar.
+
+## Approach
+
+**One repository, one folder a day.** The
+[advent-2026](https://github.com/aarnawa/advent-2026) repository has a folder for
+each day's build, or a link when a project grew into its own repository.
+
+**The calendar was day one.** Twenty-five paper doors in mixed sizes, scattered
+like a real advent box. They swing open in 3D, and the ones you've opened stay
+open on your device.
+
+**No peeking.** Each door unlocks at midnight Central. The server decides which
+doors are open and only sends those, so a future day's project never reaches the
+browser, not even in the page source.
+
+**Every day gets a write-up.** Each door links to a short post about why I built
+it, what went wrong and what I'd change.
+
+## Takeaways
+
+Shipping every day is mostly a scheduling problem. The days I already had an
+idea went much better than the days I started from nothing, so I'm keeping a
+list of ideas ahead of time. You can open the doors
+[on the calendar](/advent).

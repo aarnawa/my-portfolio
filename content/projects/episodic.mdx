@@ -1,0 +1,55 @@
+---
+title: "Episodic"
+slug: "episodic"
+blurb: "Letterboxd, but for shows: a spoiler-safe diary and discussion forum where every episode gets its own live thread, with an AI overview of what people think."
+summary: "Episodic is a social diary and forum for TV, organized by episode. You log and rate what you watched, talk in that episode's live thread, and anything past where you are stays face down. I made every high-level architecture decision, six Node.js services behind a gateway with Postgres, Redis and Kubernetes, and had Claude build it in a day."
+timeframe: "Winter 2026"
+role: "Solo: product and architecture, built with Claude"
+stack: ["TypeScript", "Next.js", "Node.js", "Postgres", "Redis", "Kubernetes"]
+metrics: ["p95 under 15 ms when browsing", "0% errors at 5x traffic", "Cited AI overviews"]
+repo: "https://github.com/aarnawa/episodic"
+demo: null
+featured: true
+order: 1
+---
+
+## Context
+
+More than once I opened Letterboxd to rate a show I had just finished, only to
+remember it is just for movies. Reality shows like Love Island and Love is Blind
+are half about the episode and half about everyone reacting to it online, so I
+wanted a place built around that: one episode at a time.
+
+## Approach
+
+**The episode is the unit, not the show.** Every episode has its own thread,
+rating chart and overview, and new posts arrive live while you read.
+
+**Spoilers stay face down.** Episodic knows the last episode you logged.
+Threads and overviews past that point aren't just blurred, they're left out of
+the page until you choose to turn them over.
+
+**AI overviews you can check.** A summary of what people think of an episode,
+season or show, where every claim links to the posts it came from. Claude writes
+them when an API key is set, and a plain "Preview" writer fills in otherwise.
+
+## Architecture
+
+I chose every high-level piece and wrote each one down as a decision record: a
+Next.js website and six TypeScript services (gateway, identity, catalog,
+journal, discussion, insight) behind a Fastify gateway. They share one Postgres
+with a separate schema and role per service, pass events over Redis Streams,
+push live updates over server-sent events, and deploy to Kubernetes with Helm.
+Show data comes from TVmaze under CC BY-SA.
+
+The benchmarks are scripted and repeatable: half of page requests finish within
+5.7 ms and 95% within 13.1 ms, and a fivefold traffic spike caused no failures.
+
+## Takeaways
+
+This was a one day experiment in letting Claude take the implementation while I
+kept the decisions. Some of the tradeoffs I picked between I didn't fully
+understand, and a one day project doesn't give you time to find out which choice
+was right. Next time I'd write more guided prompts, and give each part of the
+architecture its own time, starting with microservices against a monolith.
+I wrote more about the day in [the blog post](/blog/episodic).
