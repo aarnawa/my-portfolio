@@ -1,0 +1,44 @@
+---
+title: "Threadline: side questions without losing the thread"
+slug: "threadline"
+date: "2026-12-04"
+summary: "Day 4 of my advent calendar, made two days late. A Claude chat app where every side question gets its own thread, so your original question never gets buried."
+tags: ["Advent", "Node.js", "Claude"]
+cover:
+  glyph: "↩ Bring back"
+  tone: "blush"
+pinned: false
+draft: false
+---
+
+*Day 4 of the advent calendar, created two days later, on December 6.*
+
+<Shot src="/blog/threadline/side-panel.jpg" width="1920" height="1064" alt="Threadline with the main chat about narwhals on the left and a side question, asking whether narwhals ever choke on their prey, open in a panel on the right" caption="The main chat stays put while a side question opens in its own panel." />
+
+## Motivation
+
+I always run into this issue when I'm using Claude: I have my original prompt or question, Claude answers, and then I have a side question. Then I go down this rabbit hole, and my original message gets drowned between all the side questions and chats. I've always wished these chatbots had this feature, and I'm surprised they don't already.
+
+So I made Threadline. Any reply can branch into a side question, side questions can branch again, and when you're done you can bring the answer back to where you started. The code is on [GitHub](https://github.com/aarnawa/advent-2026/tree/main/day-04).
+
+<Shot src="/blog/threadline/thread-tree.png" width="542" height="546" alt="Threadline's sidebar showing the chat 'Teach me about narwhals' with a side question nested under it, and another side question nested under that" caption="The sidebar keeps every side question nested under the chat it came from." />
+
+## Implementation
+
+- **Model:** Opus 5.5
+- **LLM API:** Sonnet 5.5
+
+It was interesting to see how to make the system prompts and API calls to Claude's API. Additionally, I've always used some framework for my backend like Express, but this time it was just a "raw" backend using the Node.js `http` module.
+
+<Shot src="/blog/threadline/brought-back.jpg" width="1920" height="1064" alt="A side question expanded to full width, ending with a box labeled 'Brought back from Why do they live so far away?' that summarizes the answer from a nested side question" caption="Bringing back a side question drops a short summary of its answer into the thread it branched from." />
+
+## Challenges
+
+- Without the very structured nature of Express, FastAPI, Spring Boot, or other backend frameworks, I was struggling to follow the routes and understand what was happening.
+- At first I was researching if there was a way to do this within a Claude subscription rather than use the API (the API can get expensive). Unfortunately, the only way is to use an artifact, which I don't think I can publish publicly, and it doesn't really match what this advent challenge is supposed to be.
+
+## What I would've done differently
+
+- Not really what I would've done differently, but if I had another day, I'd want to measure how the performance of this implementation compares to using an actual framework.
+- I also want to measure how many tokens this consumes compared to having the same conversation on my subscription.
+- I would also want to add a "choose model" feature (which is easy, because it's just one of the API call fields).
