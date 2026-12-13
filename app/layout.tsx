@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Aarnawa Koirala",
   },
   description:
-    "I'm constantly building something new. Interested in healthcare technology and systems overall. Favorite language: Rust.",
+    "I'm constantly creating! Interested in healthcare and systems & love Rust.",
   keywords: [
     "Aarnawa Koirala",
     "software engineer",

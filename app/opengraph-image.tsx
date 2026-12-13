@@ -25,8 +25,7 @@ export default function OpengraphImage() {
           Aarnawa Koirala
         </div>
         <div style={{ display: "flex", fontSize: 36, color: "#4e5054", maxWidth: 900, lineHeight: 1.4 }}>
-          I’m constantly building something new. Interested in healthcare
-          technology and systems overall. Favorite language: Rust.
+          I’m constantly creating! Interested in healthcare and systems &amp; love Rust.
         </div>
       </div>
     ),

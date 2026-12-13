@@ -10,23 +10,13 @@ const keys = [
   { href: "/advent", label: "Advent", key: "a", festive: true },
 ] as const;
 
-function Snowflake() {
-  return (
-    <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden>
-      <g stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
-        <path d="M6 1v10M1.7 3.5l8.6 5M1.7 8.5l8.6-5" />
-      </g>
-    </svg>
-  );
-}
-
-export default function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
+export default function Nav({ tone = "light" }: { tone?: "light" | "dark" | "sky" }) {
   const pathname = usePathname();
   const router = useRouter();
   const [pressed, setPressed] = useState<string | null>(null);
   const pressedRef = useRef<string | null>(null);
 
-  // The legends are real shortcuts: press R, L or A anywhere on the site.
+  // Shortcuts: press R, L or A anywhere on the site.
   useEffect(() => {
     function isTyping(target: EventTarget | null) {
       const el = target as HTMLElement | null;
@@ -76,7 +66,11 @@ export default function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
         className={`font-display font-bold tracking-[-0.03em] text-[18px] sm:text-[20px] ${
-          dark ? "text-cream hover:text-gold" : "text-ink hover:text-accent"
+          dark
+            ? "text-cream hover:text-gold"
+            : tone === "sky"
+              ? "text-ground hover:text-periwinkle"
+              : "text-ink hover:text-accent"
         }`}
       >
         Home
@@ -92,12 +86,8 @@ export default function Nav({ tone = "light" }: { tone?: "light" | "dark" }) {
               aria-current={current ? "page" : undefined}
               aria-keyshortcuts={k.key.toUpperCase()}
               data-pressed={pressed === k.key}
-              className={`key ${festive ? "key--red key--snow" : ""}`}
+              className={`key key--nav ${festive ? "key--red key--snow" : ""}`}
             >
-              <span className="key-legend">
-                <span>{k.key.toUpperCase()}</span>
-                {festive && !current && <Snowflake />}
-              </span>
               <span className="key-label">{k.label}</span>
             </Link>
           );

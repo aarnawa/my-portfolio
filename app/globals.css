@@ -142,8 +142,17 @@ body {
     line-height: 1;
     letter-spacing: -0.005em;
   }
-  .key[aria-current="page"] .key-legend::after {
+  /* Nav keys carry just a centred label, and a dot on the current page */
+  .key--nav {
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding-inline: 0.8rem;
+  }
+  .key--nav[aria-current="page"]::after {
     content: "";
+    position: absolute;
+    bottom: 4px;
     width: 5px;
     height: 5px;
     border-radius: 99px;
@@ -159,7 +168,7 @@ body {
     --key-ink: #fff;
     --key-legend: rgba(255, 255, 255, 0.72);
   }
-  .key--red[aria-current="page"] .key-legend::after {
+  .key--red[aria-current="page"]::after {
     background: var(--gold);
     box-shadow: 0 0 6px var(--gold);
   }
@@ -195,27 +204,36 @@ body {
     --key-side: #6e120b;
   }
 
-  /* ---------- Hero name: letters squish on the variable width axis ---------- */
+  /* ---------- Hero: name and night sky ---------- */
 
+  /* opsz is pinned so the name keeps the same proportions at every size */
   .leaf-in {
+    display: inline-block;
+    font-variation-settings: "wdth" 100, "opsz" 96;
     animation: leaf-in 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
     animation-delay: calc(var(--i) * 55ms);
   }
 
-  /* opsz is pinned so the name keeps the same proportions at every size */
-  .squish {
-    display: inline-block;
-    font-variation-settings: "wdth" 100, "opsz" 96;
-    transition:
-      font-variation-settings 420ms cubic-bezier(0.2, 1.4, 0.4, 1),
-      color 200ms;
+  .night-sky {
+    --horizon: 18rem;
+    background: linear-gradient(
+      in oklab,
+      #141a3e,
+      var(--ink) 35%,
+      var(--accent-deep) calc(100% - var(--horizon)),
+      var(--accent) calc(100% - var(--horizon) * 0.66),
+      color-mix(in oklab, var(--cornflower), var(--slate) 35%) calc(100% - var(--horizon) * 0.4),
+      var(--periwinkle) calc(100% - var(--horizon) * 0.19),
+      var(--ground)
+    );
   }
-  .squish:hover {
-    font-variation-settings: "wdth" 75, "opsz" 96;
-    color: var(--accent);
-    transition-duration: 120ms;
+  /* Stars thin out toward the horizon */
+  .night-stars {
+    mask-image: linear-gradient(#000 60%, transparent calc(100% - 5rem));
   }
-
+  .twinkle {
+    animation: twinkle 5s ease-in-out infinite;
+  }
 
   /* ---------- Blog track ---------- */
 
@@ -380,6 +398,18 @@ body {
   100% {
     transform: none;
     opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7);
   }
 }
 
